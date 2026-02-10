@@ -22,17 +22,22 @@ const isDev = process.env.NODE_ENV === 'development';
 /**
  * 递归复制目录
  */
-function addDirectoryToZip(zip, dirPath, zipPath) {
+function addDirectoryToZip(zip, dirPath, zipPath, excludedFiles = []) {
   const items = readdirSync(dirPath);
-  
+
   items.forEach((item) => {
     const itemPath = join(dirPath, item);
     const itemZipPath = join(zipPath, item);
     const stat = statSync(itemPath);
-    
+
     if (stat.isDirectory()) {
-      addDirectoryToZip(zip, itemPath, itemZipPath);
+      addDirectoryToZip(zip, itemPath, itemZipPath, excludedFiles);
     } else {
+      // 排除 .map 文件
+      if (item.endsWith('.map')) {
+        excludedFiles.push(itemZipPath.replace(/\\/g, '/'));
+        return;
+      }
       const content = readFileSync(itemPath);
       zip.addFile(itemZipPath.replace(/\\/g, '/'), content);
     }
@@ -53,15 +58,16 @@ function pack() {
   const zipPath = join(projectRoot, 'packages', zipFileName);
 
   const zip = new AdmZip();
-  
+  const excludedFiles = [];
+
   // 添加 app.json
   const appJsonContent = readFileSync(join(projectRoot, 'app.json'));
   zip.addFile('app.json', appJsonContent);
-  
+
   // 添加 dist 目录下的所有文件（包括 main.js 和 assets）
   const distDir = join(projectRoot, 'dist');
   if (existsSync(distDir)) {
-    addDirectoryToZip(zip, distDir, '');
+    addDirectoryToZip(zip, distDir, '', excludedFiles);
   }
 
   // 添加 public 目录下的所有文件到根目录
@@ -71,22 +77,34 @@ function pack() {
     publicItems.forEach((item) => {
       const itemPath = join(publicDir, item);
       const stat = statSync(itemPath);
-      
+
       if (stat.isFile()) {
+        // 排除 .map 文件
+        if (item.endsWith('.map')) {
+          excludedFiles.push(item);
+          return;
+        }
         const content = readFileSync(itemPath);
         zip.addFile(item, content);
       } else if (stat.isDirectory()) {
-        addDirectoryToZip(zip, itemPath, item);
+        addDirectoryToZip(zip, itemPath, item, excludedFiles);
       }
     });
   }
-  
+
   // 写入 zip 文件
   zip.writeZip(zipPath);
-  
+
   console.log(`✅ 打包完成: ${zipPath}`);
   console.log(`📦 包名: ${zipFileName}`);
-  console.log(`🔧 环境: ${isDev ? 'development' : 'production'}\n`);
+  console.log(`🔧 环境: ${isDev ? 'development' : 'production'}`);
+
+  // 显示排除的文件
+  if (excludedFiles.length > 0) {
+    console.log(`\n🗑️  已排除 ${excludedFiles.length} 个 .map 文件:`);
+    excludedFiles.forEach((file) => console.log(`   - ${file}`));
+  }
+  console.log();
 }
 
 // 执行打包
