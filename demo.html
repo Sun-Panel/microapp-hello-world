@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>主平台集成示例 - HSLR Demo App</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #1890ff;
+    }
+    .section {
+      margin: 20px 0;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #333;
+    }
+    .demo-area {
+      min-height: 200px;
+      border: 2px dashed #d9d9d9;
+      border-radius: 4px;
+      padding: 20px;
+    }
+    .code-block {
+      background: #1f1f1f;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .comment {
+      color: #888;
+    }
+    .keyword {
+      color: #ff79c6;
+    }
+    .string {
+      color: #50fa7b;
+    }
+    .function {
+      color: #8be9fd;
+    }
+    .note {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 15px;
+      margin: 20px 0;
+    }
+    .note h3 {
+      margin-top: 0;
+      color: #856404;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 主平台集成示例 - HSLR Demo App</h1>
+    <p>此页面演示如何在主平台中引用和使用 HSLR Demo App 微应用。</p>
+
+    <div class="note">
+      <h3>⚠️ 注意事项</h3>
+      <ul>
+        <li>此示例仅用于演示，实际集成需要根据主平台的 SDK 进行适配</li>
+        <li>微应用需要在主平台的环境中运行才能访问 API</li>
+        <li>标签名会根据环境自动添加后缀（dev 模式添加 -dev）</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>📱 页面组件示例</h2>
+      <div class="demo-area" id="page-demo">
+        <p style="color: #999; text-align: center; padding-top: 80px;">
+          页面组件需要在主平台环境中运行
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🎯 小部件组件示例</h2>
+      <div class="demo-area" id="widget-demo">
+        <p style="color: #999; text-align: center; padding-top: 80px;">
+          小部件组件需要在主平台环境中运行
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>💻 集成代码示例</h2>
+      <p>以下是在主平台中集成微应用的代码示例：</p>
+      
+      <div class="code-block">
+        <span class="comment">// 导入微应用包</span><br>
+        <span class="keyword">import</span> MicroAppPackage <span class="keyword">from</span> <span class="string">'./main.js'</span>;<br><br>
+        
+        <span class="comment">// 获取组件（注意：每个组件对象包含 component 字段和其他配置）</span><br>
+        <span class="keyword">const</span> HomePage = MicroAppPackage.pages.homePage.component;<br>
+        <span class="keyword">const</span> CardConfig = MicroAppPackage.pages[<span class="string">'card-config'</span>].component;<br>
+        <span class="keyword">const</span> WeatherCard = MicroAppPackage.widgets[<span class="string">'weather-card'</span>].component;<br><br>
+        
+        <span class="comment">// 或者通过遍历的方式自动注册所有组件</span><br>
+        <span class="keyword">function</span> <span class="function">registerComponents</span>(appConfig, microAppPackage) {<br>
+        &nbsp;&nbsp;<span class="keyword">const</span> { author, microId } = appConfig;<br>
+        &nbsp;&nbsp;<span class="keyword">const</span> isDev = <span class="string">'development'</span> === <span class="string">'development'</span>;<br><br>
+        
+        &nbsp;&nbsp;<span class="comment">// 注册页面组件</span><br>
+        &nbsp;&nbsp;<span class="keyword">for</span> (<span class="keyword">const</span> [name, pageConfig] <span class="keyword">of</span> <span class="function">Object</span>.entries(microAppPackage.pages)) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">const</span> tagName = <span class="function">generateTagName</span>(author, microId, <span class="string">'page'</span>, name, isDev);<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="function">customElements</span>.define(tagName, pageConfig.component);<br>
+        &nbsp;&nbsp;}<br><br>
+        
+        &nbsp;&nbsp;<span class="comment">// 注册小部件组件</span><br>
+        &nbsp;&nbsp;<span class="keyword">for</span> (<span class="keyword">const</span> [name, widgetConfig] <span class="keyword">of</span> <span class="function">Object</span>.entries(microAppPackage.widgets)) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">const</span> tagName = <span class="function">generateTagName</span>(author, microId, <span class="string">'widget'</span>, name, isDev);<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="function">customElements</span>.define(tagName, widgetConfig.component);<br>
+        &nbsp;&nbsp;}<br>
+        }<br><br>
+        
+        <span class="comment">// 手动注册组件（示例）</span><br>
+        <span class="comment">// 注意：标签名由配置自动生成，格式为：</span><br>
+        <span class="comment">// 作者名-microId-组件类型-组件标签名</span><br><br>
+        
+        <span class="comment">// 生产环境标签名</span><br>
+        <span class="function">customElements</span>.define(<br>
+        &nbsp;&nbsp;<span class="string">'sun-hslr-test-page-homepage'</span>,<br>
+        &nbsp;&nbsp;HomePage<br>
+        );<br>
+        <span class="function">customElements</span>.define(<br>
+        &nbsp;&nbsp;<span class="string">'sun-hslr-test-page-card-config'</span>,<br>
+        &nbsp;&nbsp;CardConfig<br>
+        );<br>
+        <span class="function">customElements</span>.define(<br>
+        &nbsp;&nbsp;<span class="string">'sun-hslr-test-widget-weather-card'</span>,<br>
+        &nbsp;&nbsp;WeatherCard<br>
+        );<br><br>
+        
+        <span class="comment">// 开发环境标签名（自动添加 -dev 后缀）</span><br>
+        <span class="comment">// 'sun-hslr-test-page-homepage-dev'</span><br>
+        <span class="comment">// 'sun-hslr-test-page-card-config-dev'</span><br>
+        <span class="comment">// 'sun-hslr-test-widget-weather-card-dev'</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📦 使用组件</h2>
+      <p>注册后，可以在 HTML 中直接使用自定义元素：</p>
+      
+      <div class="code-block">
+        <span class="comment">// 使用页面组件</span><br>
+        &lt;<span class="string">sun-hslr-test-page-homepage</span>&gt;&lt;/<span class="string">sun-hslr-test-page-homepage</span>&gt;<br><br>
+        
+        <span class="comment">// 使用小部件组件</span><br>
+        &lt;<span class="string">sun-hslr-test-widget-weather-card</span>&gt;&lt;/<span class="string">sun-hslr-test-widget-weather-card</span>&gt;<br><br>
+        
+        <span class="comment">// 使用配置页面</span><br>
+        &lt;<span class="string">sun-hslr-test-page-card-config</span>&gt;&lt;/<span class="string">sun-hslr-test-page-card-config</span>&gt;
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🔧 主平台 API 集成</h2>
+      <p>微应用组件需要主平台提供 API 接口，主要包括：</p>
+      <ul>
+        <li><strong>spCtx</strong>: 上下文对象，包含应用信息、主题等</li>
+        <li><strong>api.window</strong>: 窗口管理（打开、关闭窗口）</li>
+        <li><strong>api.dataNode</strong>: 数据节点管理（应用数据、用户数据）</li>
+        <li><strong>api.network</strong>: 网络请求代理</li>
+        <li><strong>api.localCache</strong>: 本地缓存管理</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
