@@ -43,9 +43,9 @@ export default defineConfig(
 
     // 开发环境解析别名（指向源码）
     resolve: isDev ? {
-      alias: {
-        '@sun-panel/micro-app': path.resolve(__dirname, '../sun-panel-micro-app/src'),
-      }
+      // alias: {
+      //   '@sun-panel/micro-app': path.resolve(__dirname, '../sun-panel-micro-app/src'),
+      // }
     } : {},
 
     // 用户自定义配置可以在这里覆盖默认配置

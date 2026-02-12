@@ -15,7 +15,7 @@ export default {
     'hello-world-config': {
       // 组件对象（直接引用）
       component: HelloWorldConfig,
-      // 背景颜色
+      // 背景颜色 支持css样式，为空底色默认为白色
       background: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
       // 头部文字颜色
       headerTextColor: "#1890ff"
@@ -35,10 +35,8 @@ export default {
       configComponentName: 'hello-world-config',
       // 卡片尺寸: 1x1 1x2 1xfull 2x1 2x2 2x4
       size: ['1x1', '1x2', '1xfull', '2x1', '2x2', '2x4'],
-      // 默认背景颜色
+      // 为空使用Sun-Panel默认背景颜色作为底色 支持css样式
       background: '',
-      // 是否可修改背景色
-      isModifyBackground: false,
     },
   },
 };

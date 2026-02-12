@@ -3,8 +3,6 @@ import { SunPanelWidgetElement, VERSION } from '@sun-panel/micro-app';
 import { html, css } from 'lit';
 import { getAssetPath } from '../utils/assetPath.js';
 
-console.log("apiVersion", VERSION)
-
 export class Widget extends SunPanelWidgetElement {
   static properties = {
     name: { type: String },
@@ -55,7 +53,7 @@ export class Widget extends SunPanelWidgetElement {
     console.log('[Widget] 小部件信息变化:', { newWidgetInfo, oldWidgetInfo });
     if (newWidgetInfo?.config?.textOption === "custom") {
       this.name = this.spCtx.widgetInfo.config?.customText;
-    }else{
+    } else {
       this.name = "World"
     }
 
@@ -117,12 +115,12 @@ export class Widget extends SunPanelWidgetElement {
         <div class="background-image">
            <img src=${this.getAssetPath('/sun-panel-logo.png')} />
         </div>` : ''}
-        ${this.spCtx.gridSize === "1x1" ? this.render1x1() : ''}
-        ${this.spCtx.gridSize === "1x2" ? this.render1x2() : ''}
-        ${this.spCtx.gridSize === "2x1" ? this.render2x1() : ''}
-        ${this.spCtx.gridSize === "2x2" ? this.render2x2() : ''}
-        ${this.spCtx.gridSize === "2x4" ? this.render2x4() : ''}
-        ${this.spCtx.gridSize === "1xfull" ? this.render1xfull() : ''}
+        ${this.spCtx.widgetInfo.gridSize === "1x1" ? this.render1x1() : ''}
+        ${this.spCtx.widgetInfo.gridSize === "1x2" ? this.render1x2() : ''}
+        ${this.spCtx.widgetInfo.gridSize === "2x1" ? this.render2x1() : ''}
+        ${this.spCtx.widgetInfo.gridSize === "2x2" ? this.render2x2() : ''}
+        ${this.spCtx.widgetInfo.gridSize === "2x4" ? this.render2x4() : ''}
+        ${this.spCtx.widgetInfo.gridSize === "1xfull" ? this.render1xfull() : ''}
       </div>
     `;
   }
@@ -148,9 +146,6 @@ export class Widget extends SunPanelWidgetElement {
 
     .background-image {
       position: absolute;
-      /* top: 20px;
-      left: 20px; */
-      /* width: 120px;  具体的宽度设定值 */
       height: 60%; /* 保持宽高比 */
       right: 10px;
       top: 10px;
