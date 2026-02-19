@@ -5,6 +5,8 @@
 
 import componentsConfig from '../config/components.config.js';
 import appConfig from '../config/app.config.js';
+import { VERSION as SP_API_VERSION } from '@sun-panel/micro-app';
+
 
 // 判断是否为开发环境
 const isDev = import.meta.env.DEV || import.meta.env.MODE === 'development';
@@ -22,6 +24,7 @@ const microAppPackage = {
   // 应用配置（整体赋值 appConfig 对象）
   appConfig: {
     ...appConfig,
+    apiVersion: SP_API_VERSION,
     // dev 模式下自动添加 -dev 后缀
     microAppId: getMicroAppId(appConfig, isDev),
     dev: isDev,
