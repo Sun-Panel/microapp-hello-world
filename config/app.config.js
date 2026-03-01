@@ -17,6 +17,8 @@ export default {
   entry: 'main.js',
   // 图标
   icon: 'logo.png',
+  // 调试模式（正式发布请设置为false）
+  debug: false,
 
   // 应用信息 国际化配置
   appInfo: {
