@@ -1,6 +1,6 @@
 /**
- * 打包脚本
- * 将构建产物打包成 .zip 组件包
+ * Pack script
+ * Package build output into .zip component package
  */
 
 import AdmZip from 'adm-zip';
@@ -15,12 +15,12 @@ const __dirname = dirname(__filename);
 const projectRoot = join(__dirname, '..');
 
 /**
- * 判断是否为开发环境
+ * Check if development environment
  */
 const isDev = process.env.NODE_ENV === 'development';
 
 /**
- * 递归复制目录
+ * Recursively copy directory
  */
 function addDirectoryToZip(zip, dirPath, zipPath, excludedFiles = []) {
   const items = readdirSync(dirPath);
@@ -33,7 +33,7 @@ function addDirectoryToZip(zip, dirPath, zipPath, excludedFiles = []) {
     if (stat.isDirectory()) {
       addDirectoryToZip(zip, itemPath, itemZipPath, excludedFiles);
     } else {
-      // 排除 .map 文件
+      // Exclude .map files
       if (item.endsWith('.map')) {
         excludedFiles.push(itemZipPath.replace(/\\/g, '/'));
         return;
@@ -45,12 +45,12 @@ function addDirectoryToZip(zip, dirPath, zipPath, excludedFiles = []) {
 }
 
 /**
- * 打包函数
+ * Pack function
  */
 function pack() {
-  console.log('\n📦 开始打包...\n');
+  console.log('\n📦 Packing...\n');
 
-  // 重新生成 app.json，确保使用正确的版本
+  // Regenerate app.json to ensure correct version
   generateAppJson();
 
   const { microAppId, version } = JSON.parse(readFileSync(join(projectRoot, 'app.json'), 'utf-8'));
@@ -60,17 +60,17 @@ function pack() {
   const zip = new AdmZip();
   const excludedFiles = [];
 
-  // 添加 app.json
+  // Add app.json
   const appJsonContent = readFileSync(join(projectRoot, 'app.json'));
   zip.addFile('app.json', appJsonContent);
 
-  // 添加 dist 目录下的所有文件（包括 main.js 和 assets）
+  // Add all files from dist directory (including main.js and assets)
   const distDir = join(projectRoot, 'dist');
   if (existsSync(distDir)) {
     addDirectoryToZip(zip, distDir, '', excludedFiles);
   }
 
-  // 添加 public 目录下的所有文件到根目录
+  // Add all files from public directory to root
   const publicDir = join(projectRoot, 'public');
   if (existsSync(publicDir)) {
     const publicItems = readdirSync(publicDir);
@@ -79,7 +79,7 @@ function pack() {
       const stat = statSync(itemPath);
 
       if (stat.isFile()) {
-        // 排除 .map 文件
+        // Exclude .map files
         if (item.endsWith('.map')) {
           excludedFiles.push(item);
           return;
@@ -92,20 +92,20 @@ function pack() {
     });
   }
 
-  // 写入 zip 文件
+  // Write zip file
   zip.writeZip(zipPath);
 
-  console.log(`✅ 打包完成: ${zipPath}`);
-  console.log(`📦 包名: ${zipFileName}`);
-  console.log(`🔧 环境: ${isDev ? 'development' : 'production'}`);
+  console.log(`✅ Package created: ${zipPath}`);
+  console.log(`📦 Package: ${zipFileName}`);
+  console.log(`🔧 Environment: ${isDev ? 'development' : 'production'}`);
 
-  // 显示排除的文件
+  // Show excluded files
   if (excludedFiles.length > 0) {
-    console.log(`\n🗑️  已排除 ${excludedFiles.length} 个 .map 文件:`);
+    console.log(`\n🗑️  Excluded ${excludedFiles.length} .map files:`);
     excludedFiles.forEach((file) => console.log(`   - ${file}`));
   }
   console.log();
 }
 
-// 执行打包
+// Execute pack
 pack();

@@ -1,7 +1,8 @@
 {
   "appJsonVersion": "1.0",
-  "microAppId": "hslr-hello-world-dev",
+  "microAppId": "hslr-hello-world",
   "version": "1.0.0",
+  "apiVersion": "1.0.15",
   "author": "hslr",
   "entry": "main.js",
   "icon": "logo.png",
