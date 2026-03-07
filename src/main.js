@@ -31,7 +31,7 @@ const microAppPackage = {
   },
 
   // 组件配置（对象形式，key为组件名）
-  components: componentsConfig
+  components: componentsConfig,
 };
 
 // 默认导出

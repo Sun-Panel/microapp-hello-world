@@ -1,10 +1,13 @@
 
-import { SunPanelWidgetElement, VERSION } from '@sun-panel/micro-app';
+import { SunPanelWidgetElement } from '@sun-panel/micro-app';
 import { html, css } from 'lit';
 import { getAssetPath } from '../utils/assetPath.js';
 
 export class Widget extends SunPanelWidgetElement {
   static properties = {
+    // 基类属性（类型检查需要，运行时会自动合并）
+    spCtx: { type: Object, attribute: false },
+    // 子类属性
     name: { type: String },
   };
 
@@ -13,23 +16,10 @@ export class Widget extends SunPanelWidgetElement {
    * @returns {void}
    */
   onInitialized() {
-    this.name = "World"
-    this.handleChangeName()
+    this.name = 'World';
+    this.handleChangeName();
   }
 
-  /**
-   * customText 配置变化时的回调函数
-   * @param {string} newValue - 新值
-   * @param {string} oldValue - 旧值
-   */
-  handleCustomTextChanged(newValue, oldValue) {
-    console.log('[Widget] customText 配置变化:', { oldValue, newValue });
-
-    // 如果是自定义文本模式，更新 name
-    if (this.spCtx?.widgetInfo?.config?.textOption === "custom") {
-      this.name = newValue || "World";
-    }
-  }
 
   getAssetPath(relativePath) {
     console.log('[getAssetPath] Called with:', { relativePath, staticPath: this.spCtx.staticPath });
@@ -37,24 +27,24 @@ export class Widget extends SunPanelWidgetElement {
   }
 
   handleChangeName() {
-    if (this.spCtx?.widgetInfo?.config?.textOption === "custom") {
+    if (this.spCtx?.widgetInfo?.config?.textOption === 'custom') {
       this.name = this.spCtx.widgetInfo.config?.customText;
-      return
+      return;
     }
-    this.name = this.name === "World" ? "Sun-Panel" : "World"
+    this.name = this.name === 'World' ? 'Sun-Panel' : 'World';
   }
 
   /**
    * 小部件信息变化时的回调函数
-   * @param {WidgetInfo} newWidgetInfo - 新的小部件信息
-   * @param {WidgetInfo} oldWidgetInfo - 旧的小部件信息
+   * @param {import('@sun-panel/micro-app').WidgetInfo} newWidgetInfo - 新的小部件信息
+   * @param {import('@sun-panel/micro-app').WidgetInfo} oldWidgetInfo - 旧的小部件信息
    */
   onWidgetInfoChanged(newWidgetInfo, oldWidgetInfo) {
     console.log('[Widget] 小部件信息变化:', { newWidgetInfo, oldWidgetInfo });
-    if (newWidgetInfo?.config?.textOption === "custom") {
+    if (newWidgetInfo?.config?.textOption === 'custom') {
       this.name = this.spCtx.widgetInfo.config?.customText;
     } else {
-      this.name = "World"
+      this.name = 'World';
     }
 
     // this.handleChangeName()
@@ -101,6 +91,11 @@ export class Widget extends SunPanelWidgetElement {
         <div class="greeting" style="font-size: 30px;">Hello, <span class="name" @click=${this.handleChangeName}>${this.name} </span> !</div>
     `;
   }
+  render4x4() {
+    return html`
+        <div class="greeting" style="font-size: 35px;">Hello, <span class="name" @click=${this.handleChangeName}>${this.name} </span> !</div>
+    `;
+  }
 
   render1xfull() {
     return this.render2x4();
@@ -115,12 +110,13 @@ export class Widget extends SunPanelWidgetElement {
         <div class="background-image">
            <img src=${this.getAssetPath('/sun-panel-logo.png')} />
         </div>` : ''}
-        ${this.spCtx.widgetInfo.gridSize === "1x1" ? this.render1x1() : ''}
-        ${this.spCtx.widgetInfo.gridSize === "1x2" ? this.render1x2() : ''}
-        ${this.spCtx.widgetInfo.gridSize === "2x1" ? this.render2x1() : ''}
-        ${this.spCtx.widgetInfo.gridSize === "2x2" ? this.render2x2() : ''}
-        ${this.spCtx.widgetInfo.gridSize === "2x4" ? this.render2x4() : ''}
-        ${this.spCtx.widgetInfo.gridSize === "1xfull" ? this.render1xfull() : ''}
+        ${this.spCtx.widgetInfo.gridSize === '1x1' ? this.render1x1() : ''}
+        ${this.spCtx.widgetInfo.gridSize === '1x2' ? this.render1x2() : ''}
+        ${this.spCtx.widgetInfo.gridSize === '2x1' ? this.render2x1() : ''}
+        ${this.spCtx.widgetInfo.gridSize === '2x2' ? this.render2x2() : ''}
+        ${this.spCtx.widgetInfo.gridSize === '2x4' ? this.render2x4() : ''}
+        ${this.spCtx.widgetInfo.gridSize === '4x4' ? this.render4x4() : ''}
+        ${this.spCtx.widgetInfo.gridSize === '1xfull' ? this.render1xfull() : ''}
       </div>
     `;
   }
@@ -173,5 +169,4 @@ export class Widget extends SunPanelWidgetElement {
     }
   `;
 }
-
 

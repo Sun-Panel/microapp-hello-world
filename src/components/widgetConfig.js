@@ -3,11 +3,14 @@ import { html } from 'lit';
 
 export class WidgetConfig extends SunPanelPageElement {
   static properties = {
+    // 基类属性（类型检查需要，运行时会自动合并）
+    spCtx: { type: Object, attribute: false },
+    // 子类属性
     widgetInfo: { type: Object },
     showLogo: { type: Boolean },
     textOption: { type: String },
     customText: { type: String },
-    useSystemBgColor: { type: Boolean }
+    useSystemBgColor: { type: Boolean },
   };
 
   /**
@@ -21,28 +24,13 @@ export class WidgetConfig extends SunPanelPageElement {
     this.textOption = config.textOption ?? 'toggle';
     this.customText = config.customText || '';
     this.useSystemBgColor = config.useSystemBgColor ?? true;
-    console.log("获取到传来的小部件配置数据", widgetInfo);
+    console.log('获取到传来的小部件配置数据', widgetInfo);
     this.requestUpdate();
-  }
-
-  /**
-   * 加载配置
-   */
-  async loadConfig() {
-    try {
-      const savedConfig = await this.spCtx.api.dataNode.user.get('cardConfig');
-      if (savedConfig) {
-        this.config = { ...this.config, ...savedConfig };
-      }
-      this.requestUpdate();
-    } catch (error) {
-      console.error('[CardConfig] Failed to load config:', error);
-    }
   }
 
   async handleSaveOrCreateWidget() {
     console.log('保存或创建小部件', this.widgetInfo);
-    
+
     this.spCtx.api.widget.save({
       ...this.widgetInfo,
       config: {
@@ -50,12 +38,10 @@ export class WidgetConfig extends SunPanelPageElement {
         showLogo: this.showLogo,
         textOption: this.textOption,
         customText: this.customText,
-        useSystemBgColor: this.useSystemBgColor
+        useSystemBgColor: this.useSystemBgColor,
       },
     });
   }
-
-
   getButtonTitle() {
     return this.widgetInfo?.id !== 0 ? '保存小部件' : '创建小部件';
   }

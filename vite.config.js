@@ -3,6 +3,7 @@
  */
 
 import { defineConfig } from 'vite';
+import eslintPlugin from 'vite-plugin-eslint';
 
 /**
  * 判断是否为开发环境
@@ -35,11 +36,19 @@ export default defineConfig(async () => {
   return {
     root: '.',
     publicDir: 'public',
+    plugins: isDev ? [eslintPlugin()] : [],
 
     server: {
       host: '0.0.0.0',
       port: 3000,
       open: true,
+      // 允许所有域名跨域访问
+      cors: {
+        origin: '*',
+        methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+        credentials: true,
+      },
     },
 
     build: {
