@@ -22,6 +22,11 @@ export default {
 
   // 应用信息 国际化配置
   appInfo: {
+    'zh-CN': {
+      appName: 'Hello World',
+      description: 'Sun-Panel 演示微应用',
+      networkDescription: '无需链接任何三方网站',
+    },
     'en-US': {
       appName: 'Hello World',
       description: 'Micro App Hello World',
