@@ -1,7 +1,7 @@
 {
-  "appJsonVersion": "1.0",
+  "appJsonVersion": "1.1",
   "microAppId": "hslr-hello-world",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "apiVersion": "1.0.15",
   "author": "hslr",
   "entry": "main.js",
@@ -25,7 +25,10 @@
           "4x4"
         ],
         "background": "",
-        "isModifyBackground": false
+        "isModifyBackground": false,
+        "widgetName": "$t:WIDGET_HELLO_NAME",
+        "widgetDescription": "$t:WIDGET_HELLO_DESCRIPTION",
+        "sort": 10
       }
     }
   },
@@ -33,15 +36,12 @@
   "dataNodes": {},
   "networkDomains": [],
   "appInfo": {
-    "zh-CN": {
-      "appName": "Hello World",
-      "description": "Sun-Panel 演示微应用",
-      "networkDescription": "无需链接任何三方网站"
-    },
-    "en-US": {
-      "appName": "Hello World",
-      "description": "Micro App Hello World",
-      "networkDescription": "For demonstration purposes"
-    }
-  }
+    "appName": "$t:APP_NAME",
+    "description": "$t:APP_DESCRIPTION",
+    "networkDescription": "$t:NETWORK_DESCRIPTION"
+  },
+  "locales": [
+    "locales/zh-CN.json",
+    "locales/en-US.json"
+  ]
 }

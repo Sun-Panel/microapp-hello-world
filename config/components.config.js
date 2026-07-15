@@ -37,6 +37,10 @@ export default {
       size: ['1x1', '1x2', '1xfull', '2x1', '2x2', '2x4','4x4'],
       // 为空使用Sun-Panel默认背景颜色作为底色 支持css样式
       background: '',
+      // v1.1 新增字段
+      widgetName: '$t:WIDGET_HELLO_NAME',
+      widgetDescription: '$t:WIDGET_HELLO_DESCRIPTION',
+      sort: 10, // 排序权重，数字越小越靠前
     },
   },
 };

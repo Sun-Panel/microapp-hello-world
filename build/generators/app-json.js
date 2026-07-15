@@ -55,7 +55,7 @@ function extractComponentsMeta() {
  * 注意：组件名保持原样，标签名由主应用在注册时生成
  */
 function generateAppJson() {
-  const { author, microAppId, version, entry, icon, appInfo, permissions, networkDomains, dataNodes } = appConfig;
+  const { author, microAppId, version, entry, icon, i18n, appInfo, permissions, networkDomains, dataNodes, locales } = appConfig;
   const components = extractComponentsMeta();
 
   // dev 模式下自动添加 -dev 后缀
@@ -63,7 +63,7 @@ function generateAppJson() {
 
   // 构建 app.json 对象
   const appJson = {
-    appJsonVersion: '1.0',
+    appJsonVersion: '1.1',
     microAppId: finalMicroId,
     version,
     apiVersion: SP_API_VERSION,
@@ -74,7 +74,8 @@ function generateAppJson() {
     permissions,
     dataNodes,
     networkDomains,
-    appInfo
+    appInfo,
+    locales: locales || []
   };
 
   // 构建组件配置（保持原始组件名，不生成标签名）
@@ -99,7 +100,11 @@ function generateAppJson() {
         configComponentName: widget.configComponentName || null,
         size: widget.size || ['1x1'],
         background: widget.background || '',
-        isModifyBackground: widget.isModifyBackground || false
+        isModifyBackground: widget.isModifyBackground || false,
+        // v1.1 新增字段
+        widgetName: widget.widgetName || '',
+        widgetDescription: widget.widgetDescription || '',
+        sort: widget.sort || 10
       };
     }
   }
