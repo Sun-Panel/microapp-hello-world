@@ -14,13 +14,21 @@ class MicroAppI18n {
   async init(locale = 'zh-CN', staticPath = '') {
     this.currentLocale = locale;
     this.staticPath = staticPath;
-    await this.loadTranslations();
+
+    // 尝试加载翻译，但不阻塞初始化
+    try {
+      await this.loadTranslations();
+    } catch (error) {
+      console.warn('[MicroAppI18n] Failed to load translations:', error.message);
+      // 继续初始化，使用空翻译
+    }
+
     this.resolver = new I18nResolver(this.translations, this.currentLocale);
     this.initialized = true;
     if (isDev) {
       console.log(`[MicroAppI18n] Initialized with locale: ${locale} (dev mode, import from local source)`);
     } else {
-      console.log(`[MicroAppI18n] Initialized with locale: ${locale} (prod mode, from ${staticPath}/locales/)`);
+      console.log(`[MicroAppI18n] Initialized with locale: ${locale} (prod mode, from ${staticPath || 'local'}/locales/)`);
     }
   }
 
@@ -31,6 +39,10 @@ class MicroAppI18n {
     if (isDev) {
       return null; // dev 模式不使用路径，直接 import
     }
+    // 如果没有 staticPath，返回 null
+    if (!this.staticPath) {
+      return null;
+    }
     const cleanPath = this.staticPath.endsWith('/') ? this.staticPath : `${this.staticPath}`;
     return `${cleanPath}/locales/${locale}.json`;
   }
@@ -39,6 +51,11 @@ class MicroAppI18n {
    * 通过 fetch 从 staticPath 加载语言文件
    */
   async fetchTranslations(locale) {
+    // 如果没有 staticPath，直接返回 null
+    if (!this.staticPath) {
+      return null;
+    }
+
     const url = this.getLocalePath(locale);
     if (!url) return null;
     try {
@@ -54,30 +71,21 @@ class MicroAppI18n {
   }
 
   async loadTranslations() {
+    // 如果当前语言已经加载过，直接返回
+    if (this.translations[this.currentLocale]) {
+      return;
+    }
+
     try {
       if (isDev) {
         // 开发模式：使用 import() 从本地源码加载
         const translationModule = await import(`../../local/${this.currentLocale}.js`);
         this.translations[this.currentLocale] = translationModule.default;
-        if (this.currentLocale === 'zh-CN') {
-          try {
-            const enModule = await import('../../local/en-US.js');
-            this.translations['en-US'] = enModule.default;
-          } catch (error) {
-            console.warn('[MicroAppI18n] Failed to load en-US translations:', error);
-          }
-        }
       } else {
         // 生产模式：使用 fetch 从 staticPath 加载
         const translations = await this.fetchTranslations(this.currentLocale);
         if (translations) {
           this.translations[this.currentLocale] = translations;
-        }
-        if (this.currentLocale === 'zh-CN') {
-          const enTranslations = await this.fetchTranslations('en-US');
-          if (enTranslations) {
-            this.translations['en-US'] = enTranslations;
-          }
         }
       }
     } catch (error) {

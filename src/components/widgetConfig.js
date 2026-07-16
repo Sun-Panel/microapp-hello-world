@@ -21,7 +21,16 @@ export class WidgetConfig extends SunPanelPageElement {
     // 初始化 i18n，传入语言和 staticPath
     const locale = this.spCtx?.language || 'zh-CN';
     const staticPath = this.spCtx?.staticPath || '';
-    await initI18n(locale, staticPath);
+    console.log( '[MicroAppI18n] Initializing with this.spCtx:', this.spCtx);
+    console.log('[MicroAppI18n] Initializing with locale:', locale, 'staticPath:', staticPath);
+
+    // 尝试初始化 i18n，但不阻塞组件初始化
+    try {
+      await initI18n(locale, staticPath);
+    } catch (error) {
+      console.warn('[MicroAppI18n] Failed to initialize i18n:', error.message);
+      // 继续执行，使用默认的 key 作为翻译
+    }
 
     this.widgetInfo = widgetInfo;
     const config = widgetInfo?.config || {};
