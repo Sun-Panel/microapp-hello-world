@@ -51,7 +51,7 @@ npm run build   # 构建生产版本
 npm run pack    # 打包组件包
 ```
 
-打包产物位于 `packages/` 目录，生成 `.zip` 文件可直接上传到 Sun-Panel。
+打包产物位于 `packages/` 目录，生成 `.zip` 文件可直接上传到 [Sun-Panel 应用商店](https://appstore.sun-panel.top/)。
 
 ### 目录结构说明
 ```text
@@ -63,7 +63,9 @@ microapp-hello-world/
 │   ├── components/                 # 组件文件
 │   │   ├── widget.js              # 小部件组件（卡片主体）
 │   │   └── widgetConfig.js        # 配置页面组件
-│   ├── utils/                     # 工具函数
+│   ├── builtins/                  # 框架内置工具函数（不需要修改）
+│   ├── utils/                     # 业务工具函数（可自行增加工具函数）
+│   │   └── assetPath.js           # 兼容层（re-export from builtins）
 │   ├── main.js                    # 入口文件（微应用开发无需关注，不要修改，打包成单个对象）
 │   └── vite-env.d.ts              # TypeScript 类型定义（微应用开发无需关注，不要修改）
 ├── locales/                        # 国际化资源目录

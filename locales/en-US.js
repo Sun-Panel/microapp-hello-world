@@ -9,7 +9,7 @@ export default {
   APP_DESCRIPTION: 'Micro App Hello World',
 
   // Network configuration
-  NETWORK_DESCRIPTION: 'For demonstration purposes',
+  NETWORK_DESCRIPTION: 'No need to link to any third-party websites',
 
   // Widget information
   WIDGET_HELLO_NAME: 'Hello World Widget',

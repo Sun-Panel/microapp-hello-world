@@ -32,7 +32,7 @@ export default {
     networkDescription: '$t:NETWORK_DESCRIPTION',
   },
 
-  // 语言文件列表（v1.1 新增）
+  // 语言文件列表（appJsonVersion:1.1 新增）
   locales: [
     'locales/zh-CN.json',
     'locales/en-US.json',
