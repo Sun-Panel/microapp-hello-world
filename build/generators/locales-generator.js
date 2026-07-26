@@ -15,7 +15,7 @@ const __dirname = dirname(__filename);
  * 编译翻译文件
  */
 export function compileLocales() {
-  const localesDir = join(__dirname, '../../src/local');
+  const localesDir = join(__dirname, '../../locales');
   const outputDir = join(__dirname, '../../dist/locales');
   
   // 确保输出目录存在

@@ -1,6 +1,6 @@
 import { SunPanelPageElement } from '@sun-panel/micro-app';
 import { html } from 'lit';
-import { t, initI18n } from '../utils/i18n/index.js';
+import { t, initI18n } from '../builtins/i18n/index.js';
 
 export class WidgetConfig extends SunPanelPageElement {
   static properties = {

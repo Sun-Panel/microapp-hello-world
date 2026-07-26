@@ -140,8 +140,8 @@ export default defineConfig(async () => {
           chunkFileNames: 'assets/[name].[hash].js',
         },
         external: (id) => {
-          // 排除 src/local 目录下的语言文件
-          if (id.includes('/src/local/') || id.includes('\\src\\local\\')) {
+          // 排除根目录 locales 目录下的语言文件（dev 模式通过动态 import 加载）
+          if (id.includes('/locales/') || id.includes('\\locales\\')) {
             return true;
           }
           return false;

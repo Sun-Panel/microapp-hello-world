@@ -79,7 +79,7 @@ class MicroAppI18n {
     try {
       if (isDev) {
         // 开发模式：使用 import() 从本地源码加载
-        const translationModule = await import(`../../local/${this.currentLocale}.js`);
+        const translationModule = await import(`../../../locales/${this.currentLocale}.js`);
         this.translations[this.currentLocale] = translationModule.default;
       } else {
         // 生产模式：使用 fetch 从 staticPath 加载

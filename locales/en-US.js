@@ -7,17 +7,17 @@ export default {
   // App basic information
   APP_NAME: 'Hello World',
   APP_DESCRIPTION: 'Micro App Hello World',
-  
+
   // Network configuration
   NETWORK_DESCRIPTION: 'For demonstration purposes',
-  
+
   // Widget information
   WIDGET_HELLO_NAME: 'Hello World Widget',
   WIDGET_HELLO_DESCRIPTION: 'A demo widget',
-  
+
   // Translation with placeholders
   GREETING: 'Hello, $1$!',
-  
+
   // Widget config page
   WIDGET_CONFIG_TITLE_EDIT: 'Edit Widget',
   WIDGET_CONFIG_TITLE_ADD: 'Add Widget',
@@ -35,7 +35,7 @@ export default {
   WIDGET_CONFIG_BUTTON_SAVE: 'Save Widget',
   WIDGET_CONFIG_BUTTON_CREATE: 'Create Widget',
   WIDGET_CONFIG_DEBUG_TITLE: 'Widget Config Data:',
-  
+
   // Other possible translation keys
   SETTINGS: 'Settings',
   ABOUT: 'About',
@@ -50,5 +50,5 @@ export default {
   ERROR: 'Error',
   SUCCESS: 'Success',
   WARNING: 'Warning',
-  INFO: 'Info'
+  INFO: 'Info',
 };

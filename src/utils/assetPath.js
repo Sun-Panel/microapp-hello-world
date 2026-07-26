@@ -1,13 +1,5 @@
-export function getAssetPath(relativePath, staticPath) {
-  const cleanPath = relativePath.startsWith('/') ? relativePath.slice(1) : relativePath;
-  const isDev = import.meta.env.DEV;
-  if (isDev) {
-    const baseUrl = import.meta.url;
-    const assetUrl = new URL(`/${cleanPath}`, baseUrl).href;
-    return assetUrl;
-  } else {
-    const prefix = staticPath.endsWith('/') ? staticPath : `${staticPath}/`;
-    const assetUrl = `${prefix}${cleanPath}`;
-    return assetUrl;
-  }
-}
+/**
+ * 兼容层：已迁移到 src/builtins/assetPath.js
+ * 此文件保留旧路径的 re-export，确保老项目引用不受影响
+ */
+export { getAssetPath } from '../builtins/assetPath.js';

@@ -1,0 +1,65 @@
+{
+  "name": "template-files",
+  "description": "需要从模板同步到衍生项目的文件列表",
+  "repo": {
+    "url": "https://github.com/Sun-Panel/microapp-hello-world.git",
+    "branch": "main"
+  },
+  "files": [
+    {
+      "path": "vite.config.js",
+      "description": "Vite 配置文件，包含构建插件和配置"
+    },
+    {
+      "path": "build/build.js",
+      "description": "构建脚本主文件"
+    },
+    {
+      "path": "build/pack.js",
+      "description": "打包脚本"
+    },
+    {
+      "path": "build/generators/app-json.js",
+      "description": "app.json 生成器"
+    },
+    {
+      "path": "build/generators/locales-generator.js",
+      "description": "国际化语言文件生成器"
+    },
+    {
+      "path": "eslint.config.js",
+      "description": "ESLint 配置文件"
+    },
+    {
+      "path": "package.json",
+      "description": "项目配置文件（注意：依赖版本可能会更新）",
+      "mergeStrategy": "shallow",
+      "skipFields": ["name", "version", "description", "scripts"]
+    },
+    {
+      "path": "jsconfig.json",
+      "description": "JavaScript 配置文件"
+    },
+    {
+      "path": "scripts/update-template.mjs",
+      "description": "模板更新脚本自身"
+    },
+    {
+      "path": "scripts/template-files.json",
+      "description": "文件清单配置"
+    }
+  ],
+  "exclude": [
+    "src/**",
+    "config/**",
+    "app.json",
+    "public/**",
+    "locales/**",
+    "dist/**",
+    "node_modules/**",
+    ".git/**",
+    "*.md",
+    "*.code-workspace",
+    "*.lock"
+  ]
+}

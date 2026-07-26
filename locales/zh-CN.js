@@ -7,17 +7,17 @@ export default {
   // 应用基本信息
   APP_NAME: 'Hello World',
   APP_DESCRIPTION: 'Sun-Panel 演示微应用',
-  
+
   // 网络配置
   NETWORK_DESCRIPTION: '无需链接任何三方网站',
-  
+
   // 小部件信息
   WIDGET_HELLO_NAME: '你好世界小部件',
   WIDGET_HELLO_DESCRIPTION: '这是一个演示小部件',
-  
+
   // 带占位符的翻译
   GREETING: '你好, $1$!',
-  
+
   // 组件配置页面
   WIDGET_CONFIG_TITLE_EDIT: '编辑小部件',
   WIDGET_CONFIG_TITLE_ADD: '添加小部件',
@@ -35,7 +35,7 @@ export default {
   WIDGET_CONFIG_BUTTON_SAVE: '保存小部件',
   WIDGET_CONFIG_BUTTON_CREATE: '创建小部件',
   WIDGET_CONFIG_DEBUG_TITLE: '小部件配置数据：',
-  
+
   // 其他可能的翻译键
   SETTINGS: '设置',
   ABOUT: '关于',
@@ -50,5 +50,5 @@ export default {
   ERROR: '错误',
   SUCCESS: '成功',
   WARNING: '警告',
-  INFO: '信息'
+  INFO: '信息',
 };
