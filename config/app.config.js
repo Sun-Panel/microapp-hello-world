@@ -8,9 +8,7 @@ export default {
   // =======================
   // 应用基础信息
   // =======================
-  // 配置文件格式版本（'1.0' 或 '1.1'）
-  // 1.0: appInfo 使用 locale-keyed 结构或已解析的扁平结构
-  // 1.1: appInfo 使用 $t: 引用，翻译文件在 locales/ 目录
+  // 配置文件格式版本
   appJsonVersion: '1.1',
   // 作者标识
   author: 'hslr',
@@ -25,7 +23,7 @@ export default {
   // 调试模式（正式发布请设置为false）
   debug: true,
 
-  // 应用信息（使用 $t: 变量引用翻译）
+  // 应用信息（使用 '$t: xxx' 可以引用翻译）
   appInfo: {
     appName: '$t:APP_NAME',
     description: '$t:APP_DESCRIPTION',

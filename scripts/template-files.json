@@ -1,5 +1,6 @@
 {
   "name": "template-files",
+  "version": "1.1.0",
   "description": "需要从模板同步到衍生项目的文件列表",
   "repo": {
     "url": "https://github.com/Sun-Panel/microapp-hello-world.git",
@@ -11,20 +12,9 @@
       "description": "Vite 配置文件，包含构建插件和配置"
     },
     {
-      "path": "build/build.js",
-      "description": "构建脚本主文件"
-    },
-    {
-      "path": "build/pack.js",
-      "description": "打包脚本"
-    },
-    {
-      "path": "build/generators/app-json.js",
-      "description": "app.json 生成器"
-    },
-    {
-      "path": "build/generators/locales-generator.js",
-      "description": "国际化语言文件生成器"
+      "path": "build/**",
+      "description": "构建相关脚本（支持通配符，自动同步新增文件）",
+      "glob": true
     },
     {
       "path": "eslint.config.js",
@@ -41,16 +31,34 @@
       "description": "JavaScript 配置文件"
     },
     {
-      "path": "scripts/update-template.mjs",
-      "description": "模板更新脚本自身"
+      "path": "scripts/**",
+      "description": "更新脚本和配置（支持通配符，自动同步新增文件）",
+      "glob": true
     },
     {
-      "path": "scripts/template-files.json",
-      "description": "文件清单配置"
+      "path": "src/main.js",
+      "description": "微应用入口文件，包含 SDK 初始化逻辑",
+      "overwriteIfUnchanged": true
+    },
+    {
+      "path": "src/vite-env.d.ts",
+      "description": "Vite 类型声明文件",
+      "overwriteIfUnchanged": true
+    },
+    {
+      "path": "src/builtins/**",
+      "description": "内置文件（支持通配符，自动同步新增文件）",
+      "overwriteIfUnchanged": true,
+      "glob": true
+    },
+    {
+      "path": "src/utils/assetPath.js",
+      "description": "资产路径工具函数（兼容层）",
+      "overwriteIfUnchanged": true
     }
   ],
   "exclude": [
-    "src/**",
+    "src/!(main.js|vite-env.d.ts|builtins/**|utils/assetPath.js)",
     "config/**",
     "app.json",
     "public/**",
