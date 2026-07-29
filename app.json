@@ -9,7 +9,8 @@
   "components": {
     "pages": {
       "hello-world-config": {
-        "background": "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)"
+        "background": "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)",
+        "headerTextColor": "#1890ff"
       }
     },
     "widgets": {
@@ -35,13 +36,14 @@
   "permissions": [],
   "dataNodes": {},
   "networkDomains": [],
+  "locales": {
+    "zh-CN": "zh-CN.json",
+    "en-US": "en-US.json"
+  },
+  "debug": true,
   "appInfo": {
     "appName": "$t:APP_NAME",
     "description": "$t:APP_DESCRIPTION",
     "networkDescription": "$t:NETWORK_DESCRIPTION"
-  },
-  "locales": [
-    "locales/zh-CN.json",
-    "locales/en-US.json"
-  ]
+  }
 }

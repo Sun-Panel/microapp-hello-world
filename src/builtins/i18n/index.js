@@ -2,6 +2,12 @@ import { I18nResolver } from './resolver.js';
 
 const isDev = import.meta.env.DEV;
 
+// 开发模式：使用 import.meta.glob 预加载所有语言文件（Vite 静态分析友好）
+let localeModules = {};
+if (isDev) {
+  localeModules = import.meta.glob('../../../locales/*.js', { eager: true });
+}
+
 class MicroAppI18n {
   constructor() {
     this.resolver = null;
@@ -26,9 +32,9 @@ class MicroAppI18n {
     this.resolver = new I18nResolver(this.translations, this.currentLocale);
     this.initialized = true;
     if (isDev) {
-      console.log(`[MicroAppI18n] Initialized with locale: ${locale} (dev mode, import from local source)`);
+      console.log(`[MicroAppI18n] Initialized with locale: ${locale} (dev mode, from locales/${locale}.js)`);
     } else {
-      console.log(`[MicroAppI18n] Initialized with locale: ${locale} (prod mode, from ${staticPath || 'local'}/locales/)`);
+      console.log(`[MicroAppI18n] Initialized with locale: ${locale} (prod mode, from ${staticPath || 'local'}/locales/${locale}.json)`);
     }
   }
 
@@ -78,14 +84,23 @@ class MicroAppI18n {
 
     try {
       if (isDev) {
-        // 开发模式：使用 import() 从本地源码加载
-        const translationModule = await import(`../../../locales/${this.currentLocale}.js`);
-        this.translations[this.currentLocale] = translationModule.default;
+        // 开发模式：从 import.meta.glob 预加载的模块中读取
+        const moduleKey = `../../../locales/${this.currentLocale}.js`;
+        const localeModule = localeModules[moduleKey];
+        if (!localeModule) {
+          console.warn(`[MicroAppI18n] Locale module not found: ${this.currentLocale}`);
+          return;
+        }
+        console.log(`[MicroAppI18n] Loading translations from: locales/${this.currentLocale}.js`);
+        const translationModule = localeModule.default || localeModule;
+        this.translations[this.currentLocale] = translationModule;
+        console.log(`[MicroAppI18n] Loaded ${Object.keys(translationModule).length} translation keys for ${this.currentLocale}`);
       } else {
         // 生产模式：使用 fetch 从 staticPath 加载
         const translations = await this.fetchTranslations(this.currentLocale);
         if (translations) {
           this.translations[this.currentLocale] = translations;
+          console.log(`[MicroAppI18n] Loaded ${Object.keys(translations).length} translation keys for ${this.currentLocale} from ${this.getLocalePath(this.currentLocale)}`);
         }
       }
     } catch (error) {
@@ -108,9 +123,9 @@ class MicroAppI18n {
     await this.loadTranslations();
     this.resolver = new I18nResolver(this.translations, this.currentLocale);
     if (isDev) {
-      console.log(`[MicroAppI18n] Locale changed to: ${locale} (dev mode)`);
+      console.log(`[MicroAppI18n] Locale changed to: ${locale} (dev mode, from locales/${locale}.js)`);
     } else {
-      console.log(`[MicroAppI18n] Locale changed to: ${locale} (prod mode)`);
+      console.log(`[MicroAppI18n] Locale changed to: ${locale} (prod mode, from ${this.staticPath || 'local'}/locales/${locale}.json)`);
     }
   }
 

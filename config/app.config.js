@@ -30,11 +30,14 @@ export default {
     networkDescription: '$t:NETWORK_DESCRIPTION',
   },
 
-  // 语言文件列表（appJsonVersion:1.1 新增）
-  locales: [
-    'locales/zh-CN.json',
-    'locales/en-US.json',
-  ],
+  // 语言文件映射（appJsonVersion:1.1 新增）
+  // 格式：{ 语言代码: 文件名 }
+  // 文件名相对于 locales/ 目录，支持多语言代码指向同一文件
+  locales: {
+    'zh-CN': 'zh-CN.json',
+    'en-US': 'en-US.json',
+    // 'zh-TW': 'zh-CN.json',  // 示例：繁体中文可指向简体中文文件
+  },
 
   // 权限配置
   permissions: [
