@@ -44,11 +44,13 @@ appJsonVersion: '1.1',
 #### 1b. 添加 `locales` 配置
 在 `appInfo` 之后添加语言文件列表：
 ```javascript
-// 语言文件列表（appJsonVersion:1.1 新增）
-locales: [
-  'locales/zh-CN.json',
-  'locales/en-US.json',
-],
+// 语言文件映射（appJsonVersion:1.1 新增）
+// 格式：{ 语言代码: 文件名 }，文件名相对于 locales/ 目录
+// 支持多语言代码指向同一文件（如繁体中文共享简体中文文件）
+locales: {
+  'zh-CN': 'zh-CN.json',
+  'en-US': 'en-US.json',
+},
 ```
 
 #### 1c. 修改 `appInfo` 使用 `$t:` 语法
@@ -87,11 +89,13 @@ export default {
     networkDescription: '$t:NETWORK_DESCRIPTION',
   },
 
-  // 语言文件列表（appJsonVersion:1.1 新增）
-  locales: [
-    'locales/zh-CN.json',
-    'locales/en-US.json',
-  ],
+  // 语言文件映射（appJsonVersion:1.1 新增）
+  // 格式：{ 语言代码: 文件名 }，文件名相对于 locales/ 目录
+  // 支持多语言代码指向同一文件（如繁体中文共享简体中文文件）
+  locales: {
+    'zh-CN': 'zh-CN.json',
+    'en-US': 'en-US.json',
+  },
 
   permissions: [],
   networkDomains: [],
@@ -161,13 +165,13 @@ export default {
 const { author, microAppId, version, entry, icon, i18n, appInfo, permissions, networkDomains, dataNodes } = appConfig;
 
 // v1.1
-const { author, microAppId, version, entry, icon, i18n, appInfo, permissions, networkDomains, dataNodes, locales } = appConfig;
+const { appJsonVersion, author, microAppId, version, entry, icon, i18n, appInfo, permissions, networkDomains, dataNodes, locales } = appConfig;
 ```
 
 #### 3b. 在 `appJson` 对象中添加 `locales` 字段
 ```javascript
 const appJson = {
-  appJsonVersion: '1.1',  // 修改版本号
+  appJsonVersion,  // 从 app.config.js 读取
   microAppId: finalMicroId,
   version,
   apiVersion: SP_API_VERSION,
@@ -178,8 +182,9 @@ const appJson = {
   permissions,
   dataNodes,
   networkDomains,
+  locales,
+  debug,
   appInfo,
-  locales: locales || [],  // 新增 locales 字段
 };
 ```
 
@@ -331,7 +336,7 @@ hslr-hello-world-1.1.0.zip
 
 ### 5.1 配置文件验证
 - [ ] `config/app.config.js` 中 `appJsonVersion` 已改为 `'1.1'`
-- [ ] `config/app.config.js` 中已添加 `locales` 数组
+- [ ] `config/app.config.js` 中已添加 `locales` 对象
 - [ ] `config/app.config.js` 中 `appInfo` 使用 `$t:KEY` 语法
 - [ ] `app.json` 中 `appJsonVersion` 已改为 `"1.1"`
 - [ ] `app.json` 中已包含 `locales` 字段
@@ -388,7 +393,7 @@ rm -rf locales
 
 ### Q4：如何添加新的翻译语言？
 1. 在 `locales/` 目录下创建新的语言文件（如 `locales/ja-JP.js`）
-2. 在 `config/app.config.js` 的 `locales` 数组中添加对应路径
+2. 在 `config/app.config.js` 的 `locales` 对象中添加对应映射
 3. 运行 `npm run build:locales` 重新编译
 
 ### Q5：占位符如何使用？
