@@ -3,9 +3,7 @@ import { html } from 'lit';
 
 export class WidgetConfig extends SunPanelPageElement {
   static properties = {
-    // 基类属性（类型检查需要，运行时会自动合并）
     spCtx: { type: Object, attribute: false },
-    // 子类属性
     widgetInfo: { type: Object },
     showLogo: { type: Boolean },
     textOption: { type: String },
@@ -15,16 +13,17 @@ export class WidgetConfig extends SunPanelPageElement {
 
   /**
    * 页面初始化时调用
+   * i18n 已由基类 SunPanelPageElement 自动初始化，可直接使用 this.t()
    */
   onInitialized({ widgetInfo, customParam }) {
     console.log('[CardConfig] Initialized', widgetInfo, customParam);
+
     this.widgetInfo = widgetInfo;
     const config = widgetInfo?.config || {};
     this.showLogo = config.showLogo ?? true;
     this.textOption = config.textOption ?? 'toggle';
     this.customText = config.customText || '';
     this.useSystemBgColor = config.useSystemBgColor ?? true;
-    console.log('获取到传来的小部件配置数据', widgetInfo);
     this.requestUpdate();
   }
 
@@ -43,11 +42,11 @@ export class WidgetConfig extends SunPanelPageElement {
     });
   }
   getButtonTitle() {
-    return this.widgetInfo?.id !== 0 ? '保存小部件' : '创建小部件';
+    return this.widgetInfo?.id !== 0 ? this.t('WIDGET_CONFIG_BUTTON_SAVE') : this.t('WIDGET_CONFIG_BUTTON_CREATE');
   }
 
   getTitle() {
-    return this.widgetInfo?.id !== 0 ? '编辑小部件' : '添加小部件';
+    return this.widgetInfo?.id !== 0 ? this.t('WIDGET_CONFIG_TITLE_EDIT') : this.t('WIDGET_CONFIG_TITLE_ADD');
   }
 
   handleTextOptionChange(event) {
@@ -229,65 +228,62 @@ export class WidgetConfig extends SunPanelPageElement {
       <div class="container">
         <div class="content-wrapper">
           <h1>${this.getTitle()}</h1>
-          <p class="subtitle">配置小部件的显示内容和样式选项</p>
+          <p class="subtitle">${this.t('WIDGET_CONFIG_SUBTITLE')}</p>
           
           <form @submit="${(e) => e.preventDefault()}">
-            <!-- 背景设置 -->
             <div class="form-section">
-              <div class="section-title">外观设置</div>
+              <div class="section-title">${this.t('WIDGET_CONFIG_SECTION_APPEARANCE')}</div>
               <div class="form-group">
-                <label>卡片背景</label>
+                <label>${this.t('WIDGET_CONFIG_LABEL_BACKGROUND')}</label>
                 <label class="checkbox-label">
                   <input type="checkbox" id="useSystemBgColor" name="useSystemBgColor" .checked="${this.useSystemBgColor}" @change="${(e) => this.useSystemBgColor = e.target.checked}">
-                  使用系统背景色
+                  ${this.t('WIDGET_CONFIG_LABEL_USE_SYSTEM_BG')}
                 </label>
               </div>
               
               <div class="form-group">
-                <label>Logo 显示</label>
+                <label>${this.t('WIDGET_CONFIG_LABEL_SHOW_LOGO')}</label>
                 <label class="checkbox-label">
                   <input type="checkbox" id="showLogo" name="showLogo" .checked="${this.showLogo}" @change="${(e) => this.showLogo = e.target.checked}">
-                  显示 Logo
+                  ${this.t('WIDGET_CONFIG_LABEL_SHOW_LOGO')}
                 </label>
               </div>
             </div>
             
-            <!-- 文字内容配置 -->
             <div class="form-section">
-              <div class="section-title">文字内容</div>
+              <div class="section-title">${this.t('WIDGET_CONFIG_SECTION_TEXT')}</div>
               <div class="form-group">
-                <label>显示模式</label>
+                <label>${this.t('WIDGET_CONFIG_LABEL_DISPLAY_MODE')}</label>
                 <div class="radio-group">
                   <label class="radio-option">
                     <input type="radio" name="textOption" value="toggle" .checked="${this.textOption === 'toggle'}" @change="${this.handleTextOptionChange}">
-                    点击切换（World / Sun-Panel）
+                    ${this.t('WIDGET_CONFIG_OPTION_TOGGLE')}
                   </label>
                   <label class="radio-option">
                     <input type="radio" name="textOption" value="custom" .checked="${this.textOption === 'custom'}" @change="${this.handleTextOptionChange}">
-                    自定义文字
+                    ${this.t('WIDGET_CONFIG_OPTION_CUSTOM')}
                   </label>
                 </div>
               </div>
               
               ${this.textOption === 'custom' ? html`
                 <div class="form-group">
-                  <label for="customText">自定义文字</label>
+                  <label for="customText">${this.t('WIDGET_CONFIG_LABEL_CUSTOM_TEXT')}</label>
                   <input
                     type="text"
                     id="customText"
                     name="customText"
                     .value="${this.customText}"
                     @input="${(e) => this.customText = e.target.value}"
-                    placeholder="请输入要显示的文字"
+                    placeholder="${this.t('WIDGET_CONFIG_PLACEHOLDER_CUSTOM_TEXT')}"
                     class="styled-input"
                   >
                 </div>
               ` : ''}
             </div>
             
-            <!-- 调试信息 -->
             <div class="debug-info">
-              <strong>小部件配置数据：</strong>${JSON.stringify(this.widgetInfo, null, 2)}
+              <strong>${this.t('WIDGET_CONFIG_DEBUG_TITLE')}</strong>${JSON.stringify(this.widgetInfo, null, 2)}
             </div>
           </form>
         </div>

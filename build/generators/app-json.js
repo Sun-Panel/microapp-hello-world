@@ -55,7 +55,7 @@ function extractComponentsMeta() {
  * 注意：组件名保持原样，标签名由主应用在注册时生成
  */
 function generateAppJson() {
-  const { author, microAppId, version, entry, icon, appInfo, permissions, networkDomains, dataNodes } = appConfig;
+  const { appJsonVersion, author, microAppId, version, entry, icon, appInfo, permissions, networkDomains, dataNodes, locales, debug } = appConfig;
   const components = extractComponentsMeta();
 
   // dev 模式下自动添加 -dev 后缀
@@ -63,7 +63,7 @@ function generateAppJson() {
 
   // 构建 app.json 对象
   const appJson = {
-    appJsonVersion: '1.0',
+    appJsonVersion,
     microAppId: finalMicroId,
     version,
     apiVersion: SP_API_VERSION,
@@ -74,6 +74,8 @@ function generateAppJson() {
     permissions,
     dataNodes,
     networkDomains,
+    locales,
+    debug,
     appInfo
   };
 
@@ -87,7 +89,8 @@ function generateAppJson() {
   if (components.pages) {
     for (const [name, page] of Object.entries(components.pages)) {
       componentsConfig.pages[name] = {
-        background: page.background || ''
+        background: page.background || '',
+        headerTextColor: page.headerTextColor || null
       };
     }
   }
@@ -99,7 +102,10 @@ function generateAppJson() {
         configComponentName: widget.configComponentName || null,
         size: widget.size || ['1x1'],
         background: widget.background || '',
-        isModifyBackground: widget.isModifyBackground || false
+        isModifyBackground: widget.isModifyBackground || false,
+        widgetName: widget.widgetName || null,
+        widgetDescription: widget.widgetDescription || null,
+        sort: widget.sort ?? null
       };
     }
   }
@@ -112,9 +118,11 @@ function generateAppJson() {
 
   console.log(`✅ app.json generated: ${outputPath}`);
   console.log(`📦 App: ${finalMicroId}`);
+  console.log(`📋 Version: ${appJsonVersion}`);
   console.log(`🔧 Environment: ${isDev ? 'development' : 'production'}`);
   console.log(`📄 Pages: ${Object.keys(componentsConfig.pages).join(', ')}`);
   console.log(`🎨 Widgets: ${Object.keys(componentsConfig.widgets).join(', ')}`);
+  console.log(`🌐 Locales: ${Object.keys(locales).join(', ')}`);
 
   return appJson;
 }
