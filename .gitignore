@@ -4,3 +4,4 @@ dist
 packages/*.zip
 .DS_Store
 .template-sync-info.json
+packages/*
