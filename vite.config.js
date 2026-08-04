@@ -54,8 +54,34 @@ function localesJsonProxy() {
 }
 
 /**
- * Vite 配置
+ * 强制完全压缩插件
+ * 解决 Vite 5 lib 模式下 minify: 'esbuild' 不完全压缩的问题
+ * 通过 generateBundle 钩子在最终输出阶段进行完整压缩
  */
+function forceMinifyPlugin() {
+  return {
+    name: 'force-minify',
+    enforce: 'post',
+    async generateBundle(_, bundle) {
+      for (const [fileName, chunk] of Object.entries(bundle)) {
+        if (chunk.type === 'chunk' && fileName.endsWith('.js')) {
+          const esbuild = await import('esbuild');
+          let result = await esbuild.transform(chunk.code, {
+            minify: true,
+            legalComments: 'none',
+            target: 'es2020',
+            format: 'esm',
+            treeShaking: true,
+          });
+          // 将模板字符串内的真实换行替换为 \n 转义序列，进一步压缩到单行
+          // esbuild 压缩后，仅模板字符串内保留真实换行，直接全局替换即可
+          // 先 trim 掉尾部换行（模板字符串外的换行），避免替换后变成无效的字面 \n
+          chunk.code = result.code.trimEnd().replace(/\n/g, '\\n');
+        }
+      }
+    }
+  };
+}
 export default defineConfig(async () => {
   // 构建前钩子 - 生成配置文件
   if (!isDev) {
@@ -79,7 +105,12 @@ export default defineConfig(async () => {
   return {
     root: '.',
     publicDir: 'public',
-    plugins: isDev ? [eslintPlugin(), localesJsonProxy()] : [],
+    plugins: isDev ? [eslintPlugin(), localesJsonProxy()] : [forceMinifyPlugin()],
+
+    esbuild: {
+      // 移除所有注释，确保完全压缩
+      legalComments: 'none',
+    },
 
     server: {
       host: '0.0.0.0',
@@ -97,7 +128,7 @@ export default defineConfig(async () => {
     build: {
       outDir: 'dist',
       emptyOutDir: true,
-      minify: 'esbuild',
+      minify: false,
       sourcemap: isDev,
       lib: {
         entry: 'src/main.js',
