@@ -39,6 +39,10 @@ export default {
     // 'zh-TW': 'zh-CN.json',  // 示例：繁体中文可指向简体中文文件
   },
 
+  // 默认语言（当主应用语言在微应用中不存在时，回退到此语言）
+  // 如果不设置，默认为 'zh-CN'
+  defaultLocale: 'zh-CN',
+
   // 权限配置
   permissions: [
     // 'network',

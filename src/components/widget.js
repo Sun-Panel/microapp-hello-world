@@ -1,6 +1,5 @@
 import { SunPanelWidgetElement } from '@sun-panel/micro-app';
 import { html, css } from 'lit';
-import { getAssetPath } from '../utils/assetPath.js';
 
 export class Widget extends SunPanelWidgetElement {
   static properties = {
@@ -11,10 +10,6 @@ export class Widget extends SunPanelWidgetElement {
   onInitialized() {
     this.name = 'World';
     this.handleChangeName();
-  }
-
-  getAssetPath(relativePath) {
-    return getAssetPath(relativePath, this.spCtx.staticPath);
   }
 
   handleChangeName() {

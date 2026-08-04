@@ -1,6 +1,5 @@
 import { SunPanelPageElement } from '@sun-panel/micro-app';
 import { html } from 'lit';
-import { t, initI18n } from '../builtins/i18n/index.js';
 
 export class WidgetConfig extends SunPanelPageElement {
   static properties = {
@@ -14,23 +13,10 @@ export class WidgetConfig extends SunPanelPageElement {
 
   /**
    * 页面初始化时调用
+   * i18n 已由基类 SunPanelPageElement 自动初始化，可直接使用 this.t()
    */
-  async onInitialized({ widgetInfo, customParam }) {
+  onInitialized({ widgetInfo, customParam }) {
     console.log('[CardConfig] Initialized', widgetInfo, customParam);
-
-    // 初始化 i18n，传入语言和 staticPath
-    const locale = this.spCtx?.language || 'zh-CN';
-    const staticPath = this.spCtx?.staticPath || '';
-    console.log( '[MicroAppI18n] Initializing with this.spCtx:', this.spCtx);
-    console.log('[MicroAppI18n] Initializing with locale:', locale, 'staticPath:', staticPath);
-
-    // 尝试初始化 i18n，但不阻塞组件初始化
-    try {
-      await initI18n(locale, staticPath);
-    } catch (error) {
-      console.warn('[MicroAppI18n] Failed to initialize i18n:', error.message);
-      // 继续执行，使用默认的 key 作为翻译
-    }
 
     this.widgetInfo = widgetInfo;
     const config = widgetInfo?.config || {};
@@ -38,7 +24,6 @@ export class WidgetConfig extends SunPanelPageElement {
     this.textOption = config.textOption ?? 'toggle';
     this.customText = config.customText || '';
     this.useSystemBgColor = config.useSystemBgColor ?? true;
-    console.log('获取到传来的小部件配置数据', widgetInfo);
     this.requestUpdate();
   }
 
@@ -57,11 +42,11 @@ export class WidgetConfig extends SunPanelPageElement {
     });
   }
   getButtonTitle() {
-    return this.widgetInfo?.id !== 0 ? t('WIDGET_CONFIG_BUTTON_SAVE') : t('WIDGET_CONFIG_BUTTON_CREATE');
+    return this.widgetInfo?.id !== 0 ? this.t('WIDGET_CONFIG_BUTTON_SAVE') : this.t('WIDGET_CONFIG_BUTTON_CREATE');
   }
 
   getTitle() {
-    return this.widgetInfo?.id !== 0 ? t('WIDGET_CONFIG_TITLE_EDIT') : t('WIDGET_CONFIG_TITLE_ADD');
+    return this.widgetInfo?.id !== 0 ? this.t('WIDGET_CONFIG_TITLE_EDIT') : this.t('WIDGET_CONFIG_TITLE_ADD');
   }
 
   handleTextOptionChange(event) {
@@ -243,54 +228,54 @@ export class WidgetConfig extends SunPanelPageElement {
       <div class="container">
         <div class="content-wrapper">
           <h1>${this.getTitle()}</h1>
-          <p class="subtitle">${t('WIDGET_CONFIG_SUBTITLE')}</p>
+          <p class="subtitle">${this.t('WIDGET_CONFIG_SUBTITLE')}</p>
           
           <form @submit="${(e) => e.preventDefault()}">
             <div class="form-section">
-              <div class="section-title">${t('WIDGET_CONFIG_SECTION_APPEARANCE')}</div>
+              <div class="section-title">${this.t('WIDGET_CONFIG_SECTION_APPEARANCE')}</div>
               <div class="form-group">
-                <label>${t('WIDGET_CONFIG_LABEL_BACKGROUND')}</label>
+                <label>${this.t('WIDGET_CONFIG_LABEL_BACKGROUND')}</label>
                 <label class="checkbox-label">
                   <input type="checkbox" id="useSystemBgColor" name="useSystemBgColor" .checked="${this.useSystemBgColor}" @change="${(e) => this.useSystemBgColor = e.target.checked}">
-                  ${t('WIDGET_CONFIG_LABEL_USE_SYSTEM_BG')}
+                  ${this.t('WIDGET_CONFIG_LABEL_USE_SYSTEM_BG')}
                 </label>
               </div>
               
               <div class="form-group">
-                <label>${t('WIDGET_CONFIG_LABEL_SHOW_LOGO')}</label>
+                <label>${this.t('WIDGET_CONFIG_LABEL_SHOW_LOGO')}</label>
                 <label class="checkbox-label">
                   <input type="checkbox" id="showLogo" name="showLogo" .checked="${this.showLogo}" @change="${(e) => this.showLogo = e.target.checked}">
-                  ${t('WIDGET_CONFIG_LABEL_SHOW_LOGO')}
+                  ${this.t('WIDGET_CONFIG_LABEL_SHOW_LOGO')}
                 </label>
               </div>
             </div>
             
             <div class="form-section">
-              <div class="section-title">${t('WIDGET_CONFIG_SECTION_TEXT')}</div>
+              <div class="section-title">${this.t('WIDGET_CONFIG_SECTION_TEXT')}</div>
               <div class="form-group">
-                <label>${t('WIDGET_CONFIG_LABEL_DISPLAY_MODE')}</label>
+                <label>${this.t('WIDGET_CONFIG_LABEL_DISPLAY_MODE')}</label>
                 <div class="radio-group">
                   <label class="radio-option">
                     <input type="radio" name="textOption" value="toggle" .checked="${this.textOption === 'toggle'}" @change="${this.handleTextOptionChange}">
-                    ${t('WIDGET_CONFIG_OPTION_TOGGLE')}
+                    ${this.t('WIDGET_CONFIG_OPTION_TOGGLE')}
                   </label>
                   <label class="radio-option">
                     <input type="radio" name="textOption" value="custom" .checked="${this.textOption === 'custom'}" @change="${this.handleTextOptionChange}">
-                    ${t('WIDGET_CONFIG_OPTION_CUSTOM')}
+                    ${this.t('WIDGET_CONFIG_OPTION_CUSTOM')}
                   </label>
                 </div>
               </div>
               
               ${this.textOption === 'custom' ? html`
                 <div class="form-group">
-                  <label for="customText">${t('WIDGET_CONFIG_LABEL_CUSTOM_TEXT')}</label>
+                  <label for="customText">${this.t('WIDGET_CONFIG_LABEL_CUSTOM_TEXT')}</label>
                   <input
                     type="text"
                     id="customText"
                     name="customText"
                     .value="${this.customText}"
                     @input="${(e) => this.customText = e.target.value}"
-                    placeholder="${t('WIDGET_CONFIG_PLACEHOLDER_CUSTOM_TEXT')}"
+                    placeholder="${this.t('WIDGET_CONFIG_PLACEHOLDER_CUSTOM_TEXT')}"
                     class="styled-input"
                   >
                 </div>
@@ -298,7 +283,7 @@ export class WidgetConfig extends SunPanelPageElement {
             </div>
             
             <div class="debug-info">
-              <strong>${t('WIDGET_CONFIG_DEBUG_TITLE')}</strong>${JSON.stringify(this.widgetInfo, null, 2)}
+              <strong>${this.t('WIDGET_CONFIG_DEBUG_TITLE')}</strong>${JSON.stringify(this.widgetInfo, null, 2)}
             </div>
           </form>
         </div>
