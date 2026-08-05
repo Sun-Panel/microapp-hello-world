@@ -15,18 +15,15 @@ export default {
   WIDGET_HELLO_NAME: 'Hello World Widget',
   WIDGET_HELLO_DESCRIPTION: 'A demo widget',
 
-  // Translation with placeholders
-  GREETING: 'Hello, $1$!',
-
   // Widget config page
   WIDGET_CONFIG_TITLE_EDIT: 'Edit Widget',
   WIDGET_CONFIG_TITLE_ADD: 'Add Widget',
   WIDGET_CONFIG_SUBTITLE: 'Configure widget display content and style options',
   WIDGET_CONFIG_SECTION_APPEARANCE: 'Appearance Settings',
-  WIDGET_CONFIG_SECTION_TEXT: 'Text Content',
   WIDGET_CONFIG_LABEL_BACKGROUND: 'Card Background',
   WIDGET_CONFIG_LABEL_USE_SYSTEM_BG: 'Use System Background Color',
   WIDGET_CONFIG_LABEL_SHOW_LOGO: 'Show Logo',
+  WIDGET_CONFIG_SECTION_TEXT: 'Text Content',
   WIDGET_CONFIG_LABEL_DISPLAY_MODE: 'Display Mode',
   WIDGET_CONFIG_OPTION_TOGGLE: 'Click to Toggle (World / Sun-Panel)',
   WIDGET_CONFIG_OPTION_CUSTOM: 'Custom Text',
@@ -35,20 +32,4 @@ export default {
   WIDGET_CONFIG_BUTTON_SAVE: 'Save Widget',
   WIDGET_CONFIG_BUTTON_CREATE: 'Create Widget',
   WIDGET_CONFIG_DEBUG_TITLE: 'Widget Config Data:',
-
-  // Other possible translation keys
-  SETTINGS: 'Settings',
-  ABOUT: 'About',
-  VERSION: 'Version',
-  AUTHOR: 'Author',
-  HELP: 'Help',
-  CLOSE: 'Close',
-  SAVE: 'Save',
-  CANCEL: 'Cancel',
-  CONFIRM: 'Confirm',
-  LOADING: 'Loading...',
-  ERROR: 'Error',
-  SUCCESS: 'Success',
-  WARNING: 'Warning',
-  INFO: 'Info',
 };
