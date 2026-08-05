@@ -17,7 +17,7 @@
  *   node scripts/update-template.mjs --dry-run 干运行（仅报告不执行）
  */
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, cpSync, rmSync, readdirSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, cpSync, rmSync, readdirSync, statSync, unlinkSync } from 'fs';
 import { join } from 'path';
 import { execSync } from 'child_process';
 import { tmpdir } from 'os';
@@ -91,12 +91,14 @@ ${colors.bold}示例:${colors.reset}
 
 ${colors.bold}同步的文件:${colors.reset}
   vite.config.js, build/**, eslint.config.js, package.json,
-  jsconfig.json, scripts/update-template.mjs, scripts/template-files.json,
-  src/main.js, src/vite-env.d.ts, src/builtins/**, src/utils/assetPath.js
-  (仅当模板有更新时，build/** 通配符自动包含新增文件)
+  jsconfig.json, scripts/**, src/main.js, src/vite-env.d.ts
+
+${colors.bold}清理的废弃文件:${colors.reset}
+  src/builtins/**, src/utils/assetPath.js
+  (升级时自动删除模板中不再需要的旧文件)
 
 ${colors.bold}不会更新的文件:${colors.reset}
-  src/!(main.js|vite-env.d.ts|builtins/**|utils/assetPath.js), config/**, app.json, public/**, locales/**, dist/**
+  src/components/**, config/**, app.json, public/**, locales/**, dist/**
 `;
   console.log(help);
 }
@@ -621,6 +623,16 @@ async function main() {
       }
     }
 
+    // 检查需要清理的废弃文件
+    const dryCleanupList = templateFiles.cleanup || [];
+    const dryCleanupExist = dryCleanupList.filter(p => existsSync(join(targetDir, p)));
+    if (dryCleanupExist.length > 0) {
+      log(colors.yellow, `\n  🧹 需要清理的废弃文件 (${dryCleanupExist.length}):`);
+      for (const p of dryCleanupExist) {
+        logDry(p);
+      }
+    }
+
     // 检查冲突文件
     let conflictCount = 0;
     for (const item of filesToSync) {
@@ -833,7 +845,41 @@ async function main() {
     }
   }
 
-  // ---- 第 4 步：写入同步信息 ----
+  // ---- 第 4 步：清理废弃文件 ----
+  const cleanupList = templateFiles.cleanup || [];
+  let cleanedCount = 0;
+
+  if (cleanupList.length > 0) {
+    logStep('4. 清理废弃文件');
+
+    for (const cleanupPath of cleanupList) {
+      const fullPath = join(targetDir, cleanupPath);
+      if (!existsSync(fullPath)) {
+        continue;
+      }
+
+      try {
+        const stat = statSync(fullPath);
+        if (stat.isDirectory()) {
+          rmSync(fullPath, { recursive: true, force: true });
+          logSuccess(`已删除废弃目录: ${cleanupPath}`);
+          cleanedCount++;
+        } else if (stat.isFile()) {
+          unlinkSync(fullPath);
+          logSuccess(`已删除废弃文件: ${cleanupPath}`);
+          cleanedCount++;
+        }
+      } catch (error) {
+        logWarning(`清理 ${cleanupPath} 失败: ${error.message}`);
+      }
+    }
+
+    if (cleanedCount === 0) {
+      logInfo('无需清理的废弃文件');
+    }
+  }
+
+  // ---- 第 5 步：写入同步信息 ----
   if (remoteCommitSha && updatedCount > 0) {
     try {
       const newSyncInfo = {
@@ -863,10 +909,10 @@ async function main() {
     }
   }
 
-  // ---- 第 5 步：报告 ----
-  logStep('5. 完成');
+  // ---- 第 6 步：报告 ----
+  logStep('6. 完成');
 
-  logInfo(`成功: ${updatedCount} 个文件 | 跳过: ${skippedCount} 个文件 | 保留: ${conflictKeepCount} 个文件 | 失败: ${errorCount} 个文件`);
+  logInfo(`成功: ${updatedCount} 个文件 | 跳过: ${skippedCount} 个文件 | 保留: ${conflictKeepCount} 个文件 | 清理: ${cleanedCount} 个文件 | 失败: ${errorCount} 个文件`);
 
   if (errorCount > 0) {
     logWarning('部分文件更新失败，请检查错误信息');

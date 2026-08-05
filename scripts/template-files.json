@@ -44,21 +44,15 @@
       "path": "src/vite-env.d.ts",
       "description": "Vite 类型声明文件",
       "overwriteIfUnchanged": true
-    },
-    {
-      "path": "src/builtins/**",
-      "description": "内置文件（支持通配符，自动同步新增文件）",
-      "overwriteIfUnchanged": true,
-      "glob": true
-    },
-    {
-      "path": "src/utils/assetPath.js",
-      "description": "资产路径工具函数（兼容层）",
-      "overwriteIfUnchanged": true
     }
   ],
+  "cleanup": [
+    "src/builtins",
+    "src/utils/assetPath.js",
+    "src/utils"
+  ],
   "exclude": [
-    "src/!(main.js|vite-env.d.ts|builtins/**|utils/assetPath.js)",
+    "src/!(main.js|vite-env.d.ts)",
     "config/**",
     "app.json",
     "public/**",
