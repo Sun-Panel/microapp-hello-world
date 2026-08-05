@@ -28,7 +28,7 @@ export class WidgetConfig extends SunPanelPageElement {
   }
 
   async handleSaveOrCreateWidget() {
-    console.log('保存或创建小部件', this.widgetInfo);
+    console.log('Save or create widgets', this.widgetInfo);
 
     this.spCtx.api.widget.save({
       ...this.widgetInfo,
@@ -275,7 +275,7 @@ export class WidgetConfig extends SunPanelPageElement {
                     name="customText"
                     .value="${this.customText}"
                     @input="${(e) => this.customText = e.target.value}"
-                    placeholder="${this.t('WIDGET_CONFIG_PLACEHOLDER_CUSTOM_TEXT')}"
+                    placeholder="${this.t('WIDGET_CONFIG_PLACEHOLDER_CUSTOM_TEXT',{name:'测试名字'})}"
                     class="styled-input"
                   >
                 </div>
