@@ -74,7 +74,7 @@ ${colors.bold}用法:${colors.reset}
 ${colors.bold}选项:${colors.reset}
   -h, --help        显示此帮助信息
   -f, --force       强制覆盖，跳过 diff 展示和确认提示
-  --local           使用本地模板目录（不从 GitHub 拉取）
+  --local [path]    使用本地模板目录（不从 GitHub 拉取），可选指定路径
   --dry-run         干运行模式：仅生成变更报告，不执行任何修改
   --no-stash        更新前不自动 git stash（默认会自动 stash 安全备份）
 
@@ -90,6 +90,12 @@ ${colors.bold}示例:${colors.reset}
 
   ${colors.cyan}# 预览变更（不执行）${colors.reset}
   node scripts/update-template.mjs --dry-run
+
+  ${colors.cyan}# 使用本地模板目录（默认模板目录）${colors.reset}
+  node scripts/update-template.mjs --local
+
+  ${colors.cyan}# 使用自定义本地模板目录${colors.reset}
+  node scripts/update-template.mjs --local /path/to/template
 
   ${colors.cyan}# 从模板项目更新另一个项目（本地模式）${colors.reset}
   node scripts/update-template.mjs /path/to/derived-project --local --force
@@ -121,8 +127,11 @@ function parseArgs() {
     dryRun: false,
   };
   let targetDir = null;
+  let localPath = null;
 
-  for (const arg of rawArgs) {
+  for (let i = 0; i < rawArgs.length; i++) {
+    const arg = rawArgs[i];
+    
     switch (arg) {
       case '-h':
       case '--help':
@@ -134,6 +143,11 @@ function parseArgs() {
         break;
       case '--local':
         flags.local = true;
+        // 检查下一个参数是否是路径（非 - 开头）
+        if (i + 1 < rawArgs.length && !rawArgs[i + 1].startsWith('-')) {
+          localPath = rawArgs[i + 1];
+          i++; // 跳过路径参数
+        }
         break;
       case '--no-stash':
         flags.noStash = true;
@@ -152,6 +166,7 @@ function parseArgs() {
   return {
     flags,
     targetDir: targetDir || process.cwd(),
+    localPath,
   };
 }
 
@@ -331,7 +346,7 @@ function getGitCommitDate(dir) {
 // ==================== 主函数 ====================
 
 async function main() {
-  const { flags, targetDir } = parseArgs();
+  const { flags, targetDir, localPath } = parseArgs();
 
   if (flags.help) {
     showHelp();
@@ -361,7 +376,11 @@ async function main() {
   if (flags.dryRun) {
     logWarning('干运行模式：仅生成报告，不执行任何修改');
   }
-  logInfo(`更新模式: ${flags.local ? '本地模式' : 'GitHub 模式'}`);
+  if (flags.local) {
+    logInfo(`更新模式: 本地模式${localPath ? ` (${localPath})` : ''}`);
+  } else {
+    logInfo('更新模式: GitHub 模式');
+  }
   logInfo(`执行模式: ${flags.force ? '强制覆盖' : '交互模式（展示 diff）'}`);
   logInfo(`目标目录: ${targetDir}`);
 
@@ -402,11 +421,11 @@ async function main() {
 
   if (flags.local) {
     logStep('1. 使用本地模板目录');
-    sourceDir = TEMPLATE_DIR;
+    sourceDir = localPath || TEMPLATE_DIR;
     logInfo(`本地模板: ${sourceDir}`);
-    remoteCommitSha = getGitCommitSha(TEMPLATE_DIR);
-    remoteCommitShortSha = getGitShortSha(TEMPLATE_DIR);
-    remoteCommitDate = getGitCommitDate(TEMPLATE_DIR);
+    remoteCommitSha = getGitCommitSha(sourceDir);
+    remoteCommitShortSha = getGitShortSha(sourceDir);
+    remoteCommitDate = getGitCommitDate(sourceDir);
     if (remoteCommitShortSha) {
       logInfo(`本地模板 commit: ${remoteCommitShortSha} (${remoteCommitDate || '未知时间'})`);
     }
