@@ -19,7 +19,7 @@ export default {
   // 入口文件
   entry: 'main.js',
   // 图标
-  icon: 'logo.png',
+  icon: 'icon.png',
   // 调试模式（正式发布请设置为false）
   debug: true,
 
