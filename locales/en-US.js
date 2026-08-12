@@ -12,7 +12,7 @@ export default {
   NETWORK_DESCRIPTION: 'No need to link to any third-party websites',
 
   // Widget information
-  WIDGET_HELLO_NAME: 'Hello World Widget',
+  WIDGET_HELLO_NAME: 'Demo Widget',
   WIDGET_HELLO_DESCRIPTION: 'A demo widget',
 
   // Widget config page
@@ -21,7 +21,7 @@ export default {
   WIDGET_CONFIG_SUBTITLE: 'Configure widget display content and style options',
   WIDGET_CONFIG_SECTION_APPEARANCE: 'Appearance Settings',
   WIDGET_CONFIG_LABEL_BACKGROUND: 'Card Background',
-  WIDGET_CONFIG_LABEL_USE_SYSTEM_BG: 'Use System Background Color',
+  WIDGET_CONFIG_LABEL_USE_SYSTEM_BG: 'Use System Background Color, uncheck to follow system auto switch light/dark mode',
   WIDGET_CONFIG_LABEL_SHOW_LOGO: 'Show Logo',
   WIDGET_CONFIG_SECTION_TEXT: 'Text Content',
   WIDGET_CONFIG_LABEL_DISPLAY_MODE: 'Display Mode',

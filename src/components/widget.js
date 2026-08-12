@@ -22,7 +22,7 @@ export class Widget extends SunPanelWidgetElement {
 
   onWidgetInfoChanged(newWidgetInfo, _oldWidgetInfo) {
     if (newWidgetInfo?.config?.textOption === 'custom') {
-      this.name = this.spCtx.widgetInfo.config?.customText;
+      this.name = newWidgetInfo.config?.customText;
     } else {
       this.name = 'World';
     }
@@ -59,8 +59,9 @@ export class Widget extends SunPanelWidgetElement {
 
   render() {
     const showLogo = this.spCtx?.widgetInfo?.config?.showLogo ?? true;
+    const useSystemBgColor = this.spCtx?.widgetInfo?.config?.useSystemBgColor ?? false;
     return html`
-      <div class="container" style="background: ${(this.spCtx.widgetInfo.config.useSystemBgColor) ? 'transparent' : ((this.spCtx && this.spCtx.darkMode) ? '#181818' : 'white')}">
+      <div class="container" style="background: ${useSystemBgColor ? 'transparent' : ((this.spCtx && this.spCtx.darkMode) ? '#181818' : 'white')}">
         ${showLogo ? html`<div class="background-image"><img src=${this.getAssetPath('/sun-panel-logo.png')} /></div>` : ''}
         ${this.spCtx.widgetInfo.gridSize === '1x1' ? this.render1x1() : ''}
         ${this.spCtx.widgetInfo.gridSize === '1x2' ? this.render1x2() : ''}

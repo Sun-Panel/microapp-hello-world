@@ -23,17 +23,18 @@ export class WidgetConfig extends SunPanelPageElement {
     this.showLogo = config.showLogo ?? true;
     this.textOption = config.textOption ?? 'toggle';
     this.customText = config.customText || '';
-    this.useSystemBgColor = config.useSystemBgColor ?? true;
+    this.useSystemBgColor = config.useSystemBgColor ?? false;
     this.requestUpdate();
   }
 
   async handleSaveOrCreateWidget() {
     console.log('Save or create widgets', this.widgetInfo);
 
+    const currentConfig = this.widgetInfo?.config || {};
     this.spCtx.api.widget.save({
       ...this.widgetInfo,
       config: {
-        ...this.widgetInfo.config,
+        ...currentConfig,
         showLogo: this.showLogo,
         textOption: this.textOption,
         customText: this.customText,
