@@ -8,8 +8,6 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'fs';
 import { join } from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
-import { generateAppJson } from './generators/app-json.js';
-import { compileLocales } from './generators/locales-generator.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -50,12 +48,6 @@ function addDirectoryToZip(zip, dirPath, zipPath, excludedFiles = []) {
  */
 function pack() {
   console.log('\n📦 Packing...\n');
-
-  // Compile locales
-  compileLocales();
-
-  // Regenerate app.json to ensure correct version
-  generateAppJson();
 
   const { microAppId, version } = JSON.parse(readFileSync(join(projectRoot, 'app.json'), 'utf-8'));
   const zipFileName = `${microAppId}-${version}.zip`;
