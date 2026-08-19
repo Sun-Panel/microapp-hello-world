@@ -7,10 +7,10 @@
 ### 在衍生项目根目录执行
 
 ```bash
-npm run update              # 交互模式：展示 diff，确认后更新
-npm run update:force        # 强制模式：直接覆盖
-npm run update:dry-run      # 干运行：仅生成变更报告，不执行修改
-npm run update:help         # 显示帮助信息
+node scripts/update-template.mjs              # 交互模式：展示 diff，确认后更新
+node scripts/update-template.mjs --force      # 强制模式：直接覆盖
+node scripts/update-template.mjs --dry-run    # 干运行：仅生成变更报告，不执行修改
+node scripts/update-template.mjs --help       # 显示帮助信息
 ```
 
 ### 直接调用脚本（高级）
@@ -178,16 +178,16 @@ fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
 2. **Git 依赖**: GitHub 模式需要安装 git
 3. **权限问题**: 确保有写入权限
 4. **自动备份**: 默认会自动 git stash，可通过 `--no-stash` 跳过
-5. **npm 参数传递**: 使用 `npm run update:help` 查看帮助，或 `node scripts/update-template.mjs -h`
+5. **npm 参数传递**: 使用 `node scripts/update-template.mjs --help` 查看帮助，或 `node scripts/update-template.mjs -h`
 6. **同步信息**: `.template-sync-info.json` 会自动创建和更新，建议加入 `.gitignore`
 
 ## 故障排除
 
-### 问题：npm run update -h 显示 npm 帮助
+### 问题：使用 -h 参数显示 npm 帮助
 
 **原因**: npm 默认会拦截 `-h` 参数
 
-**解决**: 直接使用 `npm run update:help`
+**解决**: 直接使用 `node scripts/update-template.mjs --help`
 
 ### 问题：克隆仓库失败
 
@@ -223,20 +223,20 @@ fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
 
 ```bash
 cd my-microapp
-npm run update
+node scripts/update-template.mjs
 ```
 
 ### 预览变更（不执行）
 
 ```bash
-npm run update:dry-run
+node scripts/update-template.mjs --dry-run
 ```
 
 ### 强制更新（跳过确认）
 
 ```bash
 cd my-microapp
-npm run update:force
+node scripts/update-template.mjs --force
 ```
 
 ### 更新指定目录
@@ -249,11 +249,11 @@ node scripts/update-template.mjs ../derived-project --force
 ### 强制更新（跳过确认）
 
 ```bash
-npm run update:force
+node scripts/update-template.mjs --force
 ```
 
 ### 查看帮助
 
 ```bash
-npm run update:help
+node scripts/update-template.mjs --help
 ```
