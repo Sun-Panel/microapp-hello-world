@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
-    "@sun-panel/micro-app": "^1.0.17",
+    "@sun-panel/micro-app": "^1.0.19",
     "adm-zip": "^0.5.10",
     "cross-env": "^7.0.3",
     "eslint": "^9.39.4",

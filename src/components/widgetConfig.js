@@ -23,17 +23,18 @@ export class WidgetConfig extends SunPanelPageElement {
     this.showLogo = config.showLogo ?? true;
     this.textOption = config.textOption ?? 'toggle';
     this.customText = config.customText || '';
-    this.useSystemBgColor = config.useSystemBgColor ?? true;
+    this.useSystemBgColor = config.useSystemBgColor ?? false;
     this.requestUpdate();
   }
 
   async handleSaveOrCreateWidget() {
-    console.log('保存或创建小部件', this.widgetInfo);
+    console.log('Save or create widgets', this.widgetInfo);
 
+    const currentConfig = this.widgetInfo?.config || {};
     this.spCtx.api.widget.save({
       ...this.widgetInfo,
       config: {
-        ...this.widgetInfo.config,
+        ...currentConfig,
         showLogo: this.showLogo,
         textOption: this.textOption,
         customText: this.customText,
@@ -275,7 +276,7 @@ export class WidgetConfig extends SunPanelPageElement {
                     name="customText"
                     .value="${this.customText}"
                     @input="${(e) => this.customText = e.target.value}"
-                    placeholder="${this.t('WIDGET_CONFIG_PLACEHOLDER_CUSTOM_TEXT')}"
+                    placeholder="${this.t('WIDGET_CONFIG_PLACEHOLDER_CUSTOM_TEXT',{name:'测试名字'})}"
                     class="styled-input"
                   >
                 </div>

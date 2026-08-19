@@ -54,6 +54,22 @@ function localesJsonProxy() {
 }
 
 /**
+ * Locales 编译插件
+ * 在 Vite 构建完成后，将 locales/ 目录下的 .js 翻译文件编译为 .json 并输出到 dist/locales/
+ * 必须在 writeBundle 钩子中执行，否则 emptyOutDir 会清空编译结果
+ */
+function compileLocalesPlugin() {
+  return {
+    name: 'compile-locales',
+    enforce: 'post',
+    async writeBundle() {
+      const { compileLocales } = await import('./build/generators/locales-generator.js');
+      compileLocales();
+    }
+  };
+}
+
+/**
  * 强制完全压缩插件
  * 解决 Vite 5 lib 模式下 minify: 'esbuild' 不完全压缩的问题
  * 通过 generateBundle 钩子在最终输出阶段进行完整压缩
@@ -88,7 +104,7 @@ export default defineConfig(async () => {
     console.log('📋 生成配置文件...');
     const { spawn } = await import('child_process');
     await new Promise((resolve, reject) => {
-      const buildProcess = spawn('node', ['build/build.js'], {
+      const buildProcess = spawn('node', ['build/build.js', '--yes'], {
         cwd: process.cwd(),
         stdio: 'inherit'
       });
@@ -105,7 +121,7 @@ export default defineConfig(async () => {
   return {
     root: '.',
     publicDir: 'public',
-    plugins: isDev ? [eslintPlugin(), localesJsonProxy()] : [forceMinifyPlugin()],
+    plugins: isDev ? [eslintPlugin(), localesJsonProxy()] : [forceMinifyPlugin(), compileLocalesPlugin()],
 
     esbuild: {
       // 移除所有注释，确保完全压缩

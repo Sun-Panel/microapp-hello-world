@@ -62,8 +62,8 @@ microapp-hello-world/
 ├── locales/                         # 🌐 国际化资源目录（需要修改）
 ├── src/
 │   ├── components/                  # 🧩 用户组件目录（需要修改）
-│   ├── builtins/                    # ⚙️ 框架内置（不要修改）
-│   └── utils/                       # 🛠️ 工具函数（可扩展）
+│   ├── main.js                      # ⚙️ 入口文件（不要修改）
+│   └── vite-env.d.ts                # ⚙️ TypeScript 类型定义（不要修改）
 ├── public/                          # 📁 静态资源（不要修改）
 ├── build/                           # 🏗️ 构建脚本（不要修改）
 ├── scripts/                         # 🔨 工具脚本（不要修改）
@@ -80,8 +80,6 @@ microapp-hello-world/
 | `locales/en-US.js` | **用户资源** | 英文语言包 | ✅ 是 |
 | `src/components/widget.js` | **用户组件** | 小部件组件（卡片主体） | ✅ 是 |
 | `src/components/widgetConfig.js` | **用户组件** | 配置页面组件 | ✅ 是 |
-| `src/utils/` | **可扩展** | 业务工具函数（可自行增加） | ⚠️ 可选 |
-| `src/builtins/*` | **框架内置** | i18n解析器、assetPath等工具 | ❌ 不要修改 |
 | `src/main.js` | **框架入口** | 微应用入口文件（框架胶水代码） | ❌ 不要修改 |
 | `src/vite-env.d.ts` | **框架定义** | TypeScript 类型定义 | ❌ 不要修改 |
 | `public/*` | **静态资源** | 应用图标、Logo等 | ❌ 不要修改 |
@@ -96,15 +94,8 @@ microapp-hello-world/
 │   └── components.config.js        # 组件配置（页面和组件注册）
 ├── src/                            # 源码目录
 │   ├── components/                 # 🧩 用户组件文件
-│   │   ├── widget.js              # 小部件组件（卡片主体）
-│   │   └── widgetConfig.js        # 配置页面组件
-│   ├── builtins/                  # ⚙️ 框架内置工具函数（不需要修改）
-│   │   ├── assetPath.js           # 资源路径工具
-│   │   └── i18n/                  # 国际化解析器
-│   │       ├── index.js           # i18n 主函数
-│   │       └── resolver.js        # 语言包解析器
-│   ├── utils/                     # 🛠️ 业务工具函数（可自行增加）
-│   │   └── assetPath.js           # 兼容层（re-export from builtins）
+│   │   ├── widget.js              # 小部件组件（卡片主体，基于 Lit）
+│   │   └── widgetConfig.js        # 配置页面组件（基于 Lit）
 │   ├── main.js                    # ⚙️ 入口文件（微应用开发无需关注，不要修改）
 │   └── vite-env.d.ts              # ⚙️ TypeScript 类型定义（不要修改）
 ├── locales/                        # 🌐 国际化资源目录
@@ -112,12 +103,9 @@ microapp-hello-world/
 │   ├── zh-CN.js                   # 中文语言包
 │   └── ...
 ├── public/                         # 📁 静态资源目录（所有直接打包到根目录）
-│   ├── logo.png                   # 应用图标
+│   ├── icon.png                   # 应用图标
 │   └── sun-panel-logo.png         # Sun Panel Logo
 ├── build/                          # ⚙️ 构建脚本目录（不要修改）
-│   ├── build.js                   # 构建脚本
-│   ├── copy-public.js             # 复制静态资源脚本
-│   └── pack.js                    # 打包脚本
 ├── scripts/                        # ⚙️ 工具脚本目录（不要修改）
 │   └── update-template.mjs        # 模板更新脚本
 ├── dist/                           # 📦 构建输出目录（自动生成）
@@ -131,6 +119,50 @@ microapp-hello-world/
 ├── README.md                       # 📝 项目说明（可自行修改）
 └── vite.config.js                  # ⚙️ Vite 构建配置（不要修改）
 ```
+
+> **💡 注意**
+> 
+> 国际化（i18n）和静态资源路径（getAssetPath）等功能已迁移至 `@sun-panel/micro-app` SDK。
+> 框架入口文件 `src/main.js` 已自动集成 SDK 初始化，微应用开发无需手动处理。
+> 组件中直接使用 `this.t()` 和 `this.getAssetPath()` 即可。
+
+### 组件开发说明
+
+本模板基于 **Lit** Web Components 和 `@sun-panel/micro-app` SDK 开发。
+
+#### 小部件组件（widget.js）
+小部件组件继承自 `SunPanelWidgetElement` 基类，需要实现以下方法：
+
+| 方法 | 说明 |
+|------|------|
+| `onInitialized()` | 组件初始化时调用 |
+| `onWidgetInfoChanged(newInfo, oldInfo)` | 小部件配置变更时调用 |
+| `render1x1()` / `render2x2()` 等 | 不同尺寸的渲染方法 |
+| `render()` | 主渲染方法（可选） |
+
+可用的基类方法：
+- `this.t(key)` — 国际化翻译
+- `this.getAssetPath(path)` — 获取静态资源路径
+- `this.spCtx` — 获取宿主平台上下文（darkMode、widgetInfo 等）
+
+#### 配置页面组件（widgetConfig.js）
+配置页面组件继承自 `SunPanelPageElement` 基类，需要实现以下方法：
+
+| 方法 | 说明 |
+|------|------|
+| `onInitialized({ widgetInfo, customParam })` | 页面初始化时调用 |
+| `handleSaveOrCreateWidget()` | 保存或创建小部件 |
+| `getTitle()` | 返回页面标题 |
+| `getButtonTitle()` | 返回按钮文字 |
+| `render()` | 渲染配置表单 |
+
+#### 添加新的语言
+1. 在 `locales/` 目录下创建新的 `.js` 文件（如 `zh-TW.js`）
+2. 在 `config/app.config.js` 的 `locales` 字段中注册
+3. 组件中通过 `this.t('KEY')` 使用翻译
+
+#### 添加新的静态资源
+将资源文件放入 `public/` 目录，在组件中通过 `this.getAssetPath('/文件名')` 引用。
 
 ### 升级模板
 

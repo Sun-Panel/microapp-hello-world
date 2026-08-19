@@ -74,9 +74,14 @@ ${colors.bold}用法:${colors.reset}
 ${colors.bold}选项:${colors.reset}
   -h, --help        显示此帮助信息
   -f, --force       强制覆盖，跳过 diff 展示和确认提示
-  --local           使用本地模板目录（不从 GitHub 拉取）
+  --local [path]    使用本地模板目录（不从 GitHub 拉取），可选指定路径
   --dry-run         干运行模式：仅生成变更报告，不执行任何修改
   --no-stash        更新前不自动 git stash（默认会自动 stash 安全备份）
+
+${colors.bold}安全检查:${colors.reset}
+  更新前会检查工作区是否干净，如有未提交的更改将询问是否自动 stash
+  选择"是"：自动 stash 修改，更新完成后提示你 git stash pop 恢复
+  选择"否"：终止更新，你可手动处理修改
 
 ${colors.bold}示例:${colors.reset}
   ${colors.cyan}# 在衍生项目根目录执行${colors.reset}
@@ -85,6 +90,12 @@ ${colors.bold}示例:${colors.reset}
 
   ${colors.cyan}# 预览变更（不执行）${colors.reset}
   node scripts/update-template.mjs --dry-run
+
+  ${colors.cyan}# 使用本地模板目录（默认模板目录）${colors.reset}
+  node scripts/update-template.mjs --local
+
+  ${colors.cyan}# 使用自定义本地模板目录${colors.reset}
+  node scripts/update-template.mjs --local /path/to/template
 
   ${colors.cyan}# 从模板项目更新另一个项目（本地模式）${colors.reset}
   node scripts/update-template.mjs /path/to/derived-project --local --force
@@ -116,8 +127,11 @@ function parseArgs() {
     dryRun: false,
   };
   let targetDir = null;
+  let localPath = null;
 
-  for (const arg of rawArgs) {
+  for (let i = 0; i < rawArgs.length; i++) {
+    const arg = rawArgs[i];
+    
     switch (arg) {
       case '-h':
       case '--help':
@@ -129,6 +143,11 @@ function parseArgs() {
         break;
       case '--local':
         flags.local = true;
+        // 检查下一个参数是否是路径（非 - 开头）
+        if (i + 1 < rawArgs.length && !rawArgs[i + 1].startsWith('-')) {
+          localPath = rawArgs[i + 1];
+          i++; // 跳过路径参数
+        }
         break;
       case '--no-stash':
         flags.noStash = true;
@@ -147,6 +166,7 @@ function parseArgs() {
   return {
     flags,
     targetDir: targetDir || process.cwd(),
+    localPath,
   };
 }
 
@@ -326,7 +346,7 @@ function getGitCommitDate(dir) {
 // ==================== 主函数 ====================
 
 async function main() {
-  const { flags, targetDir } = parseArgs();
+  const { flags, targetDir, localPath } = parseArgs();
 
   if (flags.help) {
     showHelp();
@@ -356,7 +376,11 @@ async function main() {
   if (flags.dryRun) {
     logWarning('干运行模式：仅生成报告，不执行任何修改');
   }
-  logInfo(`更新模式: ${flags.local ? '本地模式' : 'GitHub 模式'}`);
+  if (flags.local) {
+    logInfo(`更新模式: 本地模式${localPath ? ` (${localPath})` : ''}`);
+  } else {
+    logInfo('更新模式: GitHub 模式');
+  }
   logInfo(`执行模式: ${flags.force ? '强制覆盖' : '交互模式（展示 diff）'}`);
   logInfo(`目标目录: ${targetDir}`);
 
@@ -397,11 +421,11 @@ async function main() {
 
   if (flags.local) {
     logStep('1. 使用本地模板目录');
-    sourceDir = TEMPLATE_DIR;
+    sourceDir = localPath || TEMPLATE_DIR;
     logInfo(`本地模板: ${sourceDir}`);
-    remoteCommitSha = getGitCommitSha(TEMPLATE_DIR);
-    remoteCommitShortSha = getGitShortSha(TEMPLATE_DIR);
-    remoteCommitDate = getGitCommitDate(TEMPLATE_DIR);
+    remoteCommitSha = getGitCommitSha(sourceDir);
+    remoteCommitShortSha = getGitShortSha(sourceDir);
+    remoteCommitDate = getGitCommitDate(sourceDir);
     if (remoteCommitShortSha) {
       logInfo(`本地模板 commit: ${remoteCommitShortSha} (${remoteCommitDate || '未知时间'})`);
     }
@@ -711,23 +735,30 @@ async function main() {
   // ---- 第 3 步：执行更新 ----
   logStep('3. 执行更新');
 
-  // 自动 git stash 安全备份
-  if (!flags.noStash) {
-    try {
-      execSync('git rev-parse --is-inside-work-tree', { cwd: targetDir, stdio: 'pipe' });
-      const status = execSync('git status --porcelain', { cwd: targetDir, encoding: 'utf-8', stdio: 'pipe' }).trim();
-      if (status) {
-        logInfo('检测到未提交的更改，正在创建 git stash 备份...');
+  // 检查工作区是否干净
+  let needStashPop = false;
+  try {
+    execSync('git rev-parse --is-inside-work-tree', { cwd: targetDir, stdio: 'pipe' });
+    const status = execSync('git status --porcelain', { cwd: targetDir, encoding: 'utf-8', stdio: 'pipe' }).trim();
+    if (status && !flags.force) {
+      logWarning('检测到未提交的更改,请先手动提交修改的文件(推荐),或继续 (Y) 自动执行保存到 git stash!');
+      const shouldStash = await askConfirm('是否自动执行 "git stash push" 保存修改？（更新完成后需手动执行 "git stash pop" 恢复）');
+      if (shouldStash) {
+        logInfo('正在执行 git stash push...');
         execSync('git stash push -m "auto-stash before template update"', { cwd: targetDir, stdio: 'pipe' });
-        logSuccess('已创建 git stash 备份（可通过 git stash pop 恢复）');
+        logSuccess('已保存修改到 git stash');
+        needStashPop = true;
       } else {
-        logInfo('工作区干净，无需 git stash');
+        logInfo('已取消更新。您可以先手动提交或暂存更改后再更新。');
+        process.exit(0);
       }
-    } catch {
-      logInfo('未检测到 git 仓库，跳过自动备份');
+    } else if (status && flags.force) {
+      logInfo('强制模式：跳过工作区检查');
+    } else {
+      logInfo('工作区干净，继续更新');
     }
-  } else {
-    logInfo('已跳过 git stash 备份（--no-stash）');
+  } catch {
+    // 非 git 仓库，跳过检查
   }
 
   let updatedCount = 0;
@@ -927,6 +958,12 @@ async function main() {
     logInfo('  1. 运行 npm install 安装新依赖（如有）');
     logInfo('  2. 运行 npm run dev 测试功能');
     logInfo('  3. 运行 git diff 检查变更内容');
+    if (needStashPop) {
+      logInfo(`  4. 运行 ${colors.bold}git stash pop${colors.reset} 恢复之前暂存的修改`);
+    }
+  } else if (needStashPop) {
+    logWarning('模板无变化，但存在暂存的修改需要恢复：');
+    logInfo(`运行 ${colors.bold}git stash pop${colors.reset} 恢复之前暂存的修改`);
   }
 
   // 清理临时目录

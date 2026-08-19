@@ -46,11 +46,7 @@
       "overwriteIfUnchanged": true
     }
   ],
-  "cleanup": [
-    "src/builtins",
-    "src/utils/assetPath.js",
-    "src/utils"
-  ],
+  "cleanup": [],
   "exclude": [
     "src/!(main.js|vite-env.d.ts)",
     "config/**",

@@ -55,7 +55,7 @@ function extractComponentsMeta() {
  * 注意：组件名保持原样，标签名由主应用在注册时生成
  */
 function generateAppJson() {
-  const { appJsonVersion, author, microAppId, version, entry, icon, appInfo, permissions, networkDomains, dataNodes, locales, debug } = appConfig;
+  const { appJsonVersion, author, microAppId, version, entry, icon, appInfo, permissions, networkDomains, dataNodes, locales, defaultLocale } = appConfig;
   const components = extractComponentsMeta();
 
   // dev 模式下自动添加 -dev 后缀
@@ -63,7 +63,7 @@ function generateAppJson() {
 
   // 构建 app.json 对象
   const appJson = {
-    appJsonVersion,
+    appJsonVersion: appJsonVersion || '1.0',
     microAppId: finalMicroId,
     version,
     apiVersion: SP_API_VERSION,
@@ -74,9 +74,9 @@ function generateAppJson() {
     permissions,
     dataNodes,
     networkDomains,
+    appInfo,
     locales,
-    debug,
-    appInfo
+    defaultLocale
   };
 
   // 构建组件配置（保持原始组件名，不生成标签名）
@@ -89,8 +89,7 @@ function generateAppJson() {
   if (components.pages) {
     for (const [name, page] of Object.entries(components.pages)) {
       componentsConfig.pages[name] = {
-        background: page.background || '',
-        headerTextColor: page.headerTextColor || null
+        background: page.background || ''
       };
     }
   }
@@ -102,10 +101,7 @@ function generateAppJson() {
         configComponentName: widget.configComponentName || null,
         size: widget.size || ['1x1'],
         background: widget.background || '',
-        isModifyBackground: widget.isModifyBackground || false,
-        widgetName: widget.widgetName || null,
-        widgetDescription: widget.widgetDescription || null,
-        sort: widget.sort ?? null
+        isModifyBackground: widget.isModifyBackground || false
       };
     }
   }
@@ -118,11 +114,9 @@ function generateAppJson() {
 
   console.log(`✅ app.json generated: ${outputPath}`);
   console.log(`📦 App: ${finalMicroId}`);
-  console.log(`📋 Version: ${appJsonVersion}`);
   console.log(`🔧 Environment: ${isDev ? 'development' : 'production'}`);
   console.log(`📄 Pages: ${Object.keys(componentsConfig.pages).join(', ')}`);
   console.log(`🎨 Widgets: ${Object.keys(componentsConfig.widgets).join(', ')}`);
-  console.log(`🌐 Locales: ${Object.keys(locales).join(', ')}`);
 
   return appJson;
 }
