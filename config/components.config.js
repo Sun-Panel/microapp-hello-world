@@ -6,6 +6,7 @@
 // 导入组件对象（只在浏览器环境使用）
 import { Widget as HelloWorldWidget } from '../src/components/widget.js';
 import { WidgetConfig as HelloWorldConfig } from '../src/components/widgetConfig.js';
+import { MainPage as HelloWorldMain } from '../src/components/mainPage.js';
 
 export default {
   // =======================
@@ -19,6 +20,22 @@ export default {
       background: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
       // 头部文字颜色
       headerTextColor: '#1890ff',
+    },
+
+    // 主页面（首页面组件）
+    'hello-world-main': {
+      // 组件对象（直接引用）
+      component: HelloWorldMain,
+      // 页面类型：main 表示主页面，会在微应用列表处统一入口打开
+      type: 'main',
+      // 背景颜色 支持css样式，为空底色默认为白色
+      background: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+      backgroundDark:'#333333',
+      // 头部文字颜色
+      headerTextColor: 'black',
+      headerTextColorDark: 'white',
+      // 是否显示全屏按钮（可选）
+      showFullscreenBtn: true,
     },
 
   },

@@ -5,6 +5,7 @@ export class WidgetConfig extends SunPanelPageElement {
   static properties = {
     spCtx: { type: Object, attribute: false },
     widgetInfo: { type: Object },
+    receivedCustomParam: { type: Object },
     showLogo: { type: Boolean },
     textOption: { type: String },
     customText: { type: String },
@@ -19,6 +20,7 @@ export class WidgetConfig extends SunPanelPageElement {
     console.log('[CardConfig] Initialized', widgetInfo, customParam);
 
     this.widgetInfo = widgetInfo;
+    this.receivedCustomParam = customParam;
     const config = widgetInfo?.config || {};
     this.showLogo = config.showLogo ?? true;
     this.textOption = config.textOption ?? 'toggle';
@@ -285,6 +287,10 @@ export class WidgetConfig extends SunPanelPageElement {
             
             <div class="debug-info">
               <strong>${this.t('WIDGET_CONFIG_DEBUG_TITLE')}</strong>${JSON.stringify(this.widgetInfo, null, 2)}
+            </div>
+
+            <div class="debug-info">
+              <strong>${this.t('WIDGET_CONFIG_DEBUG_CUSTOM_PARAM_TITLE')}</strong>${JSON.stringify(this.receivedCustomParam ?? null, null, 2)}
             </div>
           </form>
         </div>
