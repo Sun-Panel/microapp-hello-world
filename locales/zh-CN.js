@@ -32,4 +32,9 @@ export default {
   WIDGET_CONFIG_BUTTON_SAVE: '保存小部件',
   WIDGET_CONFIG_BUTTON_CREATE: '创建小部件',
   WIDGET_CONFIG_DEBUG_TITLE: '小部件配置数据：',
+
+  // 主页面
+  MAIN_PAGE_TITLE: 'HelloWorld 微应用主页面',
+  MAIN_PAGE_SUBTITLE: '此窗口可以在 [主应用] -> [右上角应用启动器] -> [个人中心] -> [快捷启动] 点击图标直接打开',
+  MAIN_PAGE_DEVELOPMENT_HINT: "开发时在组件配置文件（component.config.js）中，在要作为主页面组件的配置内，增加（type: 'main'）参数",
 };

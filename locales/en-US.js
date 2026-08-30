@@ -32,4 +32,9 @@ export default {
   WIDGET_CONFIG_BUTTON_SAVE: 'Save Widget',
   WIDGET_CONFIG_BUTTON_CREATE: 'Create Widget',
   WIDGET_CONFIG_DEBUG_TITLE: 'Widget Config Data:',
+
+  // Main page
+  MAIN_PAGE_TITLE: 'HelloWorld Micro-App Main Page',
+  MAIN_PAGE_SUBTITLE: 'This window can be opened directly by clicking the icon in [Main App] -> [Top-right App Launcher] -> [Personal Center] -> [Quick Launch]',
+  MAIN_PAGE_DEVELOPMENT_HINT: "During development, in the component config file (component.config.js), add the (type: 'main') parameter to the config of the component you want to use as the main page",
 };

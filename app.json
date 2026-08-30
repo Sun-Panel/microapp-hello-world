@@ -1,15 +1,38 @@
 {
   "appJsonVersion": "1.1",
-  "microAppId": "hslr-hello-world",
-  "version": "1.1.0",
-  "apiVersion": "1.0.19",
   "author": "hslr",
+  "version": "1.1.1",
   "entry": "main.js",
   "icon": "icon.png",
+  "debug": true,
+  "appInfo": {
+    "appName": "$t:APP_NAME",
+    "description": "$t:APP_DESCRIPTION",
+    "networkDescription": "$t:NETWORK_DESCRIPTION"
+  },
+  "locales": {
+    "zh-CN": "zh-CN.json",
+    "en-US": "en-US.json"
+  },
+  "defaultLocale": "en-US",
+  "permissions": [],
+  "networkDomains": [],
+  "dataNodes": {},
+  "microAppId": "hslr-hello-world",
+  "apiVersion": "1.0.19",
   "components": {
     "pages": {
       "hello-world-config": {
-        "background": "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)"
+        "background": "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)",
+        "headerTextColor": "#1890ff"
+      },
+      "hello-world-main": {
+        "type": "main",
+        "background": "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)",
+        "backgroundDark": "#333333",
+        "headerTextColor": "black",
+        "headerTextColorDark": "white",
+        "showFullscreenBtn": true
       }
     },
     "widgets": {
@@ -25,21 +48,10 @@
           "4x4"
         ],
         "background": "",
-        "isModifyBackground": false
+        "widgetName": "$t:WIDGET_HELLO_NAME",
+        "widgetDescription": "$t:WIDGET_HELLO_DESCRIPTION",
+        "sort": 10
       }
     }
-  },
-  "permissions": [],
-  "dataNodes": {},
-  "networkDomains": [],
-  "appInfo": {
-    "appName": "$t:APP_NAME",
-    "description": "$t:APP_DESCRIPTION",
-    "networkDescription": "$t:NETWORK_DESCRIPTION"
-  },
-  "locales": {
-    "zh-CN": "zh-CN.json",
-    "en-US": "en-US.json"
-  },
-  "defaultLocale": "en-US"
+  }
 }
