@@ -5,10 +5,10 @@
   "templateVersion": "1.1.2",
   "type": "module",
   "scripts": {
-    "dev": "cross-env NODE_ENV=development vite",
+    "dev": "cross-env NODE_ENV=development VITE_MICRO_MODE=dev vite",
     "build": "vite build",
     "build:dev": "npm run build:test",
-    "build:test": "cross-env NODE_ENV=development vite build --mode development",
+    "build:test": "cross-env NODE_ENV=development VITE_MICRO_MODE=test vite build --mode development",
     "pack": "npm run build && node build/pack.js",
     "pack:dev": "npm run pack:test",
     "pack:test": "cross-env NODE_ENV=development node build/build.js --yes && npm run build:test && cross-env NODE_ENV=development node build/pack.js",

@@ -20,8 +20,8 @@ export default {
   entry: 'main.js',
   // 图标
   icon: 'icon.png',
-  // 调试模式（测试打包时自动强制为 true；正式发布打包时自动强制为 false，无需手动修改）
-  debug: true,
+  // 调试模式（测试打包时自动强制为 true；正式发布请设置为 false）
+  debug: false,
 
   // 应用信息（使用 '$t: xxx' 可以引用翻译）
   appInfo: {
