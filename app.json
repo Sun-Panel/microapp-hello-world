@@ -18,7 +18,7 @@
   "permissions": [],
   "networkDomains": [],
   "dataNodes": {},
-  "microAppId": "hslr-hello-world",
+  "microAppId": "hslr-hello-world-test",
   "apiVersion": "1.0.19",
   "components": {
     "pages": {
