@@ -45,16 +45,17 @@ export function compileLocales() {
       // 读取并解析 .js 文件
       const content = readFileSync(sourcePath, 'utf-8');
       
-      // 移除 export default、注释并解析对象
+      // 移除 export default 并解析对象
+      // 注意：不要手动移除注释，vm 模块会自动处理
+      // 手动移除注释会破坏字符串中的 //（如 http://）
       const cleanContent = content
+        .replace(/^\uFEFF/, '')  // 移除 BOM
         .replace(/export\s+default\s+/, '')
-        .replace(/\/\/[^\n]*/g, '')  // 移除单行注释
-        .replace(/\/\*[\s\S]*?\*\//g, '')  // 移除多行注释
         .replace(/;$/, '')
         .trim();
       
-      // 使用 Function 构造函数解析（避免直接 eval）
-      const translations = new Function('return ' + cleanContent)();
+      // 使用 vm 模块解析（比 new Function 更安全，且能正确处理注释）
+      const translations = vm.runInNewContext('(' + cleanContent + ')');
       
       // 编译为 JSON
       const json = JSON.stringify(translations, null, 2);
